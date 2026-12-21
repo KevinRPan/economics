@@ -29,21 +29,35 @@ const FORCE_SEED = process.argv.includes("--seed");
 
 const SERIES_WINDOW = 24; // months of Sahm history kept for the deep-dive chart
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 // ── FRED fetch helpers ──────────────────────────────────────────────────────
 async function fredObservations(seriesId) {
   if (API_KEY) {
-    try {
-      const url = `${FRED}?series_id=${seriesId}&api_key=${API_KEY}&file_type=json&observation_start=2018-01-01`;
-      const res = await fetch(url);
-      if (res.ok) {
-        const json = await res.json();
-        const obs = (json.observations || [])
-          .filter((o) => o.value !== ".")
-          .map((o) => ({ date: o.date, rate: +o.value }));
-        if (obs.length > 0) return obs;
+    const url = `${FRED}?series_id=${seriesId}&api_key=${API_KEY}&file_type=json&observation_start=2018-01-01`;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const json = await res.json();
+          const obs = (json.observations || [])
+            .filter((o) => o.value !== ".")
+            .map((o) => ({ date: o.date, rate: +o.value }));
+          if (obs.length > 0) return obs;
+          break;
+        }
+        if (res.status === 429 || res.status >= 500) {
+          await sleep(1200 * (attempt + 1));
+          continue;
+        }
+        console.warn(`  ⚠ FRED API ${seriesId} → ${res.status} ${res.statusText}`);
+        break;
+      } catch (err) {
+        if (attempt < 3) {
+          await sleep(1000 * (attempt + 1));
+          continue;
+        }
       }
-    } catch (err) {
-      // Fall through to public CSV
     }
   }
 
@@ -53,7 +67,7 @@ async function fredObservations(seriesId) {
     headers: { "User-Agent": "econ.kpan.dev/1.0" },
   });
   if (!res.ok && (res.status === 403 || res.status === 429 || res.status >= 500)) {
-    await new Promise((r) => setTimeout(r, 450));
+    await sleep(450);
     res = await fetch(csvUrl, {
       headers: { "User-Agent": "econ.kpan.dev/1.0" },
     });
@@ -110,7 +124,7 @@ async function buildLive() {
   }
 
   const stateRegions = REGIONS.filter((r) => r.code !== "national");
-  const batchSize = API_KEY ? 6 : 1;
+  const batchSize = API_KEY ? 2 : 1;
   for (let i = 0; i < stateRegions.length; i += batchSize) {
     await Promise.all(
       stateRegions.slice(i, i + batchSize).map(async (region) => {
@@ -122,6 +136,7 @@ async function buildLive() {
         }
       })
     );
+    if (API_KEY) await sleep(200);
   }
 
   const missingRegions = REGIONS.map((r) => r.code).filter((code) => !regions[code]);

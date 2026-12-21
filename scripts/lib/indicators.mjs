@@ -62,6 +62,7 @@ export function roundVal(id, v) {
 
 // ── In-memory FRED cache ───────────────────────────────────────────────────
 const fredCache = new Map();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function fredObservations(seriesId) {
   if (fredCache.has(seriesId)) {
@@ -71,21 +72,33 @@ export async function fredObservations(seriesId) {
   let obs = [];
 
   if (API_KEY) {
-    try {
-      const url = `${FRED_BASE}?series_id=${seriesId}&api_key=${API_KEY}&file_type=json`;
-      const res = await fetch(url);
-      if (res.ok) {
-        const json = await res.json();
-        obs = (json.observations || [])
-          .filter((o) => o.value !== ".")
-          .map((o) => ({ date: o.date, value: +o.value }));
-        if (obs.length > 0) {
-          fredCache.set(seriesId, obs);
-          return obs;
+    const url = `${FRED_BASE}?series_id=${seriesId}&api_key=${API_KEY}&file_type=json`;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const json = await res.json();
+          obs = (json.observations || [])
+            .filter((o) => o.value !== ".")
+            .map((o) => ({ date: o.date, value: +o.value }));
+          if (obs.length > 0) {
+            fredCache.set(seriesId, obs);
+            return obs;
+          }
+          break;
+        }
+        if (res.status === 429 || res.status >= 500) {
+          await sleep(1200 * (attempt + 1));
+          continue;
+        }
+        console.warn(`  ⚠ FRED API ${seriesId} → ${res.status} ${res.statusText}`);
+        break;
+      } catch {
+        if (attempt < 3) {
+          await sleep(1000 * (attempt + 1));
+          continue;
         }
       }
-    } catch {
-      // Fall through to public CSV
     }
   }
 
@@ -95,7 +108,7 @@ export async function fredObservations(seriesId) {
     headers: { "User-Agent": "econ.kpan.dev/1.0" },
   });
   if (!res.ok && (res.status === 403 || res.status === 429 || res.status >= 500)) {
-    await new Promise((r) => setTimeout(r, 450));
+    await sleep(450);
     res = await fetch(csvUrl, {
       headers: { "User-Agent": "econ.kpan.dev/1.0" },
     });
@@ -236,7 +249,7 @@ export async function computeAllIndicators() {
     ["sentiment", "UMCSENT"],
     ["nfci", "NFCI"],
   ];
-  const batchSize = API_KEY ? 6 : 1;
+  const batchSize = API_KEY ? 2 : 1;
   for (let i = 0; i < simpleFred.length; i += batchSize) {
     await Promise.all(
       simpleFred.slice(i, i + batchSize).map(async ([id, code]) => {
@@ -247,6 +260,7 @@ export async function computeAllIndicators() {
         }
       })
     );
+    if (API_KEY) await sleep(200);
   }
 
   // Also feed target_fedcuts from fedfunds
