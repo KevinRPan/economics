@@ -7,14 +7,17 @@
      - Illustrative seed fallback when offline (meta.live = false)
 ─────────────────────────────────────────────────────────────────────────── */
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { TARGET_META, computeTargetEvents, monthDiff, addMonths } from "../src/lib/targets.mjs";
 import { computeAllIndicators, roundVal, SEED_READINGS } from "./lib/indicators.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 const OUT = resolve(__dirname, "../src/data/histories.json");
+const REQUIRE_LIVE = process.env.REQUIRE_LIVE_DATA === "1";
+const FORCE_SEED = process.argv.includes("--seed");
 
 /**
  * Convert a sorted array of [{ date, value }] to a contiguous MonthlySeries:
@@ -91,12 +94,31 @@ function buildSeed() {
   };
 }
 
-async function main() {
+async function loadExistingLive() {
+  if (FORCE_SEED) return null;
+  try {
+    const existing = JSON.parse(await readFile(OUT, "utf8"));
+    const requiredIds = Object.keys(SEED_READINGS);
+    if (
+      existing?.meta?.live === true &&
+      existing?.indicators &&
+      requiredIds.every((id) => Array.isArray(existing.indicators[id]?.values) && existing.indicators[id].values.length > 0)
+    ) {
+      return existing;
+    }
+  } catch {
+    // ignore missing/corrupt file
+  }
+  return null;
+}
+
+export async function runBuildHistories(precomputedResult = null) {
   console.log("▶ build-histories — compiling indicator histories and backtest targets");
   let data;
 
   try {
-    const result = await computeAllIndicators();
+    if (FORCE_SEED) throw new Error("--seed requested");
+    const result = precomputedResult || (await computeAllIndicators());
     const { monthly, targetSeries, through, live } = result;
 
     const indicators = {};
@@ -137,6 +159,14 @@ async function main() {
     };
     console.log(`  live compilation succeeded (${Object.keys(indicators).length} indicators through ${through})`);
   } catch (err) {
+    if (REQUIRE_LIVE) {
+      throw new Error(`build-histories live fetch required but failed: ${err.message}`);
+    }
+    const existing = await loadExistingLive();
+    if (existing) {
+      console.warn(`  live compilation unavailable (${err.message}), keeping committed live histories (${existing.meta.through})`);
+      return;
+    }
     console.warn(`  live compilation failed (${err.message}), falling back to seed`);
     data = buildSeed();
   }
@@ -158,7 +188,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && resolve(process.argv[1]) === __filename) {
+  runBuildHistories().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

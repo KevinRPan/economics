@@ -1,30 +1,126 @@
 name: Scheduled data refresh
 
 # The market gauges (VIX, credit spreads, yield curve) move daily — a monthly
-# rebuild could show "Calm waters" for weeks through a volatility spike. This
-# cron pings the Cloudflare Pages deploy hook every weekday evening (after US
-# markets close and FRED posts the day's series) so Pages runs a fresh build —
-# re-fetching FRED via the prebuild data script and regenerating the OG images.
-# Monthly series (unemployment, CPI) are picked up by the same daily run. The
-# FRED key lives in Cloudflare Pages build env; this workflow only needs the
-# deploy-hook URL.
+# rebuild could show "Calm waters" for weeks through a volatility spike. Every
+# weekday evening (after US markets close and FRED posts the day's series), this
+# workflow fetches live FRED + Shiller data, ignores timestamp-only diffs, and
+# commits any real reading updates to `main`.
+#
+# Pushing a real commit to `main`:
+#   1. Triggers Cloudflare Pages (econ.kpan.dev) and Vercel to rebuild & deploy
+#      without needing a separate deploy hook secret.
+#   2. Keeps committed `src/data/*` snapshots current in git.
+#   3. Resets GitHub's 60-day repo-inactivity timer so this scheduled workflow
+#      is never auto-disabled (`disabled_inactivity`).
 on:
   schedule:
     # 23:30 UTC Mon–Fri: after the US close (21:00 UTC) and FRED's daily update.
     - cron: "30 23 * * 1-5"
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-data-refresh
+  cancel-in-progress: false
+
 jobs:
-  trigger-deploy:
+  refresh-data:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Cloudflare Pages rebuild
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Refresh Shiller S&P 500 / CAPE fallback CSV
+        run: |
+          TMP_CSV="$(mktemp)"
+          if curl -fsSL "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv" -o "$TMP_CSV"; then
+            if head -1 "$TMP_CSV" | grep -q "^Date,SP500" && [ "$(wc -l < "$TMP_CSV")" -gt 1500 ]; then
+              cp "$TMP_CSV" src/data/shiller-fallback.csv
+              echo "Updated shiller-fallback.csv ($(wc -l < src/data/shiller-fallback.csv) lines)."
+            fi
+          fi
+          rm -f "$TMP_CSV"
+
+      - name: Fetch live FRED & Shiller data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          REQUIRE_LIVE_DATA: "1"
+        run: |
+          if [ -z "$FRED_API_KEY" ]; then
+            echo "::error::FRED_API_KEY secret is not set in GitHub Actions."
+            exit 1
+          fi
+          npm run data
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Revert timestamp-only diffs and commit real updates
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const { readFileSync } = require("node:fs");
+            const strip = (obj) => {
+              const clone = structuredClone(obj);
+              if (clone && typeof clone === "object") {
+                delete clone.updated;
+                if (clone.meta && typeof clone.meta === "object") {
+                  delete clone.meta.generatedAt;
+                }
+              }
+              return JSON.stringify(clone);
+            };
+            const files = [
+              "src/data/recession.json",
+              "src/data/markets.json",
+              "src/data/histories.json",
+              "src/data/calendar.json",
+              "src/data/verdicts.json",
+            ];
+            for (const f of files) {
+              try {
+                const headRaw = execFileSync("git", ["show", `HEAD:${f}`], { encoding: "utf8" });
+                const curRaw = readFileSync(f, "utf8");
+                if (strip(JSON.parse(headRaw)) === strip(JSON.parse(curRaw))) {
+                  execFileSync("git", ["checkout", "--", f]);
+                  console.log(`Unchanged (timestamp only): ${f}`);
+                } else {
+                  console.log(`Updated data: ${f}`);
+                }
+              } catch {
+                console.log(`New or modified file: ${f}`);
+              }
+            }
+          '
+
+          if git diff --quiet -- src/data/; then
+            echo "No new economic readings since last commit — skipping push."
+          else
+            BRANCH="${GITHUB_REF_NAME:-main}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/
+            TODAY="$(date -u +%Y-%m-%d)"
+            git commit -m "chore(data): refresh live FRED & Shiller data (${TODAY})"
+            git pull --rebase origin "$BRANCH"
+            git push origin "HEAD:${BRANCH}"
+            echo "Committed and pushed refreshed data for ${TODAY} to ${BRANCH}."
+          fi
+
+      - name: Trigger optional Cloudflare Pages deploy hook
+        if: always()
         env:
           DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
         run: |
-          if [ -z "$DEPLOY_HOOK" ]; then
-            echo "::error::CLOUDFLARE_DEPLOY_HOOK_URL secret is not set."
-            exit 1
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$DEPLOY_HOOK"
+            echo "Triggered Cloudflare Pages deploy hook."
           fi
-          curl -fsS -X POST "$DEPLOY_HOOK"
-          echo "Triggered Cloudflare Pages rebuild."

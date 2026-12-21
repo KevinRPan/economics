@@ -62,6 +62,7 @@ export function roundVal(id, v) {
 
 // ── In-memory FRED cache ───────────────────────────────────────────────────
 const fredCache = new Map();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function fredObservations(seriesId) {
   if (fredCache.has(seriesId)) {
@@ -71,29 +72,47 @@ export async function fredObservations(seriesId) {
   let obs = [];
 
   if (API_KEY) {
-    try {
-      const url = `${FRED_BASE}?series_id=${seriesId}&api_key=${API_KEY}&file_type=json`;
-      const res = await fetch(url);
-      if (res.ok) {
-        const json = await res.json();
-        obs = (json.observations || [])
-          .filter((o) => o.value !== ".")
-          .map((o) => ({ date: o.date, value: +o.value }));
-        if (obs.length > 0) {
-          fredCache.set(seriesId, obs);
-          return obs;
+    const url = `${FRED_BASE}?series_id=${seriesId}&api_key=${API_KEY}&file_type=json`;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const json = await res.json();
+          obs = (json.observations || [])
+            .filter((o) => o.value !== ".")
+            .map((o) => ({ date: o.date, value: +o.value }));
+          if (obs.length > 0) {
+            fredCache.set(seriesId, obs);
+            return obs;
+          }
+          break;
+        }
+        if (res.status === 429 || res.status >= 500) {
+          await sleep(1200 * (attempt + 1));
+          continue;
+        }
+        console.warn(`  ⚠ FRED API ${seriesId} → ${res.status} ${res.statusText}`);
+        break;
+      } catch {
+        if (attempt < 3) {
+          await sleep(1000 * (attempt + 1));
+          continue;
         }
       }
-    } catch {
-      // Fall through to public CSV
     }
   }
 
-  // Fallback to FRED's public CSV endpoint
+  // Fallback to FRED's public CSV endpoint (with 1 backoff retry for Akamai burst limits)
   const csvUrl = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(seriesId)}`;
-  const res = await fetch(csvUrl, {
+  let res = await fetch(csvUrl, {
     headers: { "User-Agent": "econ.kpan.dev/1.0" },
   });
+  if (!res.ok && (res.status === 403 || res.status === 429 || res.status >= 500)) {
+    await sleep(450);
+    res = await fetch(csvUrl, {
+      headers: { "User-Agent": "econ.kpan.dev/1.0" },
+    });
+  }
   if (!res.ok) throw new Error(`FRED CSV ${seriesId} → ${res.status} ${res.statusText}`);
   const text = await res.text();
   const lines = text.trim().split("\n");
@@ -215,7 +234,7 @@ export async function computeAllIndicators() {
   monthly.cape = shiller.cape;
   targetSeries.bear = shiller.sp500;
 
-  // 2. Simple level series from FRED
+  // 2. Simple level series from FRED (bounded concurrency = 6)
   const simpleFred = [
     ["vix", "VIXCLS"],
     ["credit", "BAMLH0A0HYM2"],
@@ -230,12 +249,18 @@ export async function computeAllIndicators() {
     ["sentiment", "UMCSENT"],
     ["nfci", "NFCI"],
   ];
-  for (const [id, code] of simpleFred) {
-    try {
-      monthly[id] = toMonthly(await fredObservations(code));
-    } catch (err) {
-      console.error(`  ✗ ${id} (${code}): ${err.message}`);
-    }
+  const batchSize = API_KEY ? 2 : 1;
+  for (let i = 0; i < simpleFred.length; i += batchSize) {
+    await Promise.all(
+      simpleFred.slice(i, i + batchSize).map(async ([id, code]) => {
+        try {
+          monthly[id] = toMonthly(await fredObservations(code));
+        } catch (err) {
+          console.error(`  ✗ ${id} (${code}): ${err.message}`);
+        }
+      })
+    );
+    if (API_KEY) await sleep(200);
   }
 
   // Also feed target_fedcuts from fedfunds
@@ -426,6 +451,13 @@ export async function computeAllIndicators() {
     targetSeries.housing = yoyPct(csHomePrice);
   } catch (err) {
     console.error(`  ✗ CSUSHPINSA (housing target): ${err.message}`);
+  }
+
+  // Validate completeness so partial FRED failures never masquerade as a full live dataset
+  const requiredIds = [...Object.keys(GAUGES), "recession"];
+  const missingIds = requiredIds.filter((id) => !monthly[id]?.length);
+  if (missingIds.length > 0) {
+    throw new Error(`Missing live series for ${missingIds.length} indicator(s): ${missingIds.join(", ")}`);
   }
 
   // Determine latest through date

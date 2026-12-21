@@ -31,6 +31,7 @@ export interface Gauge {
   eyebrow: string;
   headline: string;
   short: string;
+  quarterly?: boolean;
   decimals: number;
   suffix?: string;
   scaleMin: number;
@@ -71,3 +72,4 @@ export function pctOf(gauge: Gauge, value: number): number;
 export function bandSegments(gauge: Gauge): BandSegment[];
 export function fmt(gauge: Gauge, value: number): string;
 export function pctileLine(r: { pctile?: number | null; sinceYear?: number | null } | null | undefined): string | null;
+export function formatAsOf(iso?: string | null, id?: string): string;

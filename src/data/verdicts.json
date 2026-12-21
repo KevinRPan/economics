@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-20T04:25:07.820Z",
+  "updated": "2026-12-21T02:36:18.792Z",
   "live": true,
   "cards": {
     "recession": {
@@ -340,12 +340,21 @@
       "history": []
     },
     "cape": {
-      "key": "expensive",
-      "label": "Expensive",
-      "value": 30.8,
-      "asOf": "2023-09-01",
-      "since": "2023-09-01",
-      "history": []
+      "key": "mania",
+      "label": "Mania",
+      "value": 38.3,
+      "asOf": "2026-12-01",
+      "since": "2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "from": "expensive",
+          "fromLabel": "Expensive",
+          "to": "mania",
+          "label": "Mania",
+          "value": 38.3
+        }
+      ]
     }
   }
 }
