@@ -89,11 +89,17 @@ export async function fredObservations(seriesId) {
     }
   }
 
-  // Fallback to FRED's public CSV endpoint
+  // Fallback to FRED's public CSV endpoint (with 1 backoff retry for Akamai burst limits)
   const csvUrl = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(seriesId)}`;
-  const res = await fetch(csvUrl, {
+  let res = await fetch(csvUrl, {
     headers: { "User-Agent": "econ.kpan.dev/1.0" },
   });
+  if (!res.ok && (res.status === 403 || res.status === 429 || res.status >= 500)) {
+    await new Promise((r) => setTimeout(r, 450));
+    res = await fetch(csvUrl, {
+      headers: { "User-Agent": "econ.kpan.dev/1.0" },
+    });
+  }
   if (!res.ok) throw new Error(`FRED CSV ${seriesId} → ${res.status} ${res.statusText}`);
   const text = await res.text();
   const lines = text.trim().split("\n");
@@ -215,7 +221,7 @@ export async function computeAllIndicators() {
   monthly.cape = shiller.cape;
   targetSeries.bear = shiller.sp500;
 
-  // 2. Simple level series from FRED
+  // 2. Simple level series from FRED (bounded concurrency = 6)
   const simpleFred = [
     ["vix", "VIXCLS"],
     ["credit", "BAMLH0A0HYM2"],
@@ -230,12 +236,17 @@ export async function computeAllIndicators() {
     ["sentiment", "UMCSENT"],
     ["nfci", "NFCI"],
   ];
-  for (const [id, code] of simpleFred) {
-    try {
-      monthly[id] = toMonthly(await fredObservations(code));
-    } catch (err) {
-      console.error(`  ✗ ${id} (${code}): ${err.message}`);
-    }
+  const batchSize = API_KEY ? 6 : 1;
+  for (let i = 0; i < simpleFred.length; i += batchSize) {
+    await Promise.all(
+      simpleFred.slice(i, i + batchSize).map(async ([id, code]) => {
+        try {
+          monthly[id] = toMonthly(await fredObservations(code));
+        } catch (err) {
+          console.error(`  ✗ ${id} (${code}): ${err.message}`);
+        }
+      })
+    );
   }
 
   // Also feed target_fedcuts from fedfunds
@@ -426,6 +437,13 @@ export async function computeAllIndicators() {
     targetSeries.housing = yoyPct(csHomePrice);
   } catch (err) {
     console.error(`  ✗ CSUSHPINSA (housing target): ${err.message}`);
+  }
+
+  // Validate completeness so partial FRED failures never masquerade as a full live dataset
+  const requiredIds = [...Object.keys(GAUGES), "recession"];
+  const missingIds = requiredIds.filter((id) => !monthly[id]?.length);
+  if (missingIds.length > 0) {
+    throw new Error(`Missing live series for ${missingIds.length} indicator(s): ${missingIds.join(", ")}`);
   }
 
   // Determine latest through date

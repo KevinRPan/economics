@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  GAUGES, GAUGE_LIST, TOPICS, TOPIC_LABELS, bandFor, gaugeVerdict, bandSegments, markerPct, fmt, pctileLine,
+  GAUGES, GAUGE_LIST, TOPICS, TOPIC_LABELS, bandFor, gaugeVerdict, bandSegments, markerPct, fmt, pctileLine, formatAsOf,
 } from "../src/lib/gauges.mjs";
 import { statusFor, verdict } from "../src/lib/recession.mjs";
 
@@ -129,6 +129,20 @@ describe("pctileLine", () => {
   it("returns null without percentile data (seed builds)", () => {
     expect(pctileLine({})).toBeNull();
     expect(pctileLine(null)).toBeNull();
+  });
+});
+
+describe("formatAsOf", () => {
+  it("formats monthly and daily dates as Mon YYYY", () => {
+    expect(formatAsOf("2026-12-18", "vix")).toBe("Dec 2026");
+    expect(formatAsOf("2026-09-01", "inflation")).toBe("Sep 2026");
+    expect(formatAsOf("2026-09-01", "recession")).toBe("Sep 2026");
+  });
+  it("formats quarterly gauges (buffett, stress) as Q1–Q4 YYYY", () => {
+    expect(formatAsOf("2026-01-01", "buffett")).toBe("Q1 2026");
+    expect(formatAsOf("2026-04-01", "buffett")).toBe("Q2 2026");
+    expect(formatAsOf("2026-07-01", "stress")).toBe("Q3 2026");
+    expect(formatAsOf("2026-10-01", "stress")).toBe("Q4 2026");
   });
 });
 

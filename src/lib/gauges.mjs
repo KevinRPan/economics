@@ -99,6 +99,20 @@ export function pctileLine(r) {
     : `Lower than ${100 - r.pctile}% of all readings since ${r.sinceYear}.`;
 }
 
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Format an ISO date ("YYYY-MM-DD" or "YYYY-MM") for display; quarterly series
+// (FRED timestamps quarter-start months 01/04/07/10) render as "Q1 2026".."Q4 2026".
+export function formatAsOf(iso, id) {
+  if (!iso || typeof iso !== "string") return "";
+  const [y, m] = iso.split("-").map(Number);
+  if (!y || !m || m < 1 || m > 12) return iso;
+  if (id && GAUGES[id]?.quarterly) {
+    return `Q${Math.ceil(m / 3)} ${y}`;
+  }
+  return `${MONTHS_SHORT[m - 1]} ${y}`;
+}
+
 // ── Gauge definitions ────────────────────────────────────────────────────────
 // `series` numerator/denominator FRED ids + transform live in the fetch script;
 // here we keep everything the card + OG image need to render and explain.
@@ -327,6 +341,7 @@ export const GAUGES = {
     eyebrow: "Card Delinquencies · Household Strain",
     headline: "Are households falling behind?",
     short: "Household-strain gauge",
+    quarterly: true,
     decimals: 1,
     suffix: "%",
     scaleMin: 1,
@@ -434,6 +449,7 @@ export const GAUGES = {
     eyebrow: "Buffett Indicator · Market Cap ÷ GDP",
     headline: "Are stocks in a bubble?",
     short: "Buffett Indicator",
+    quarterly: true,
     decimals: 0,
     suffix: "%",
     scaleMin: 80,

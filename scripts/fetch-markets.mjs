@@ -14,16 +14,20 @@
    Run: node scripts/fetch-markets.mjs
 ─────────────────────────────────────────────────────────────────────────── */
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { monthLabel } from "./lib/series.mjs";
 import { percentileRank } from "./lib/derive.mjs";
 import { GAUGES } from "../src/lib/gauges.mjs";
-import { computeAllIndicators, SEED_READINGS, getDecimals } from "./lib/indicators.mjs";
+import { computeAllIndicators, fetchShillerData, SEED_READINGS, getDecimals } from "./lib/indicators.mjs";
+import { runBuildHistories } from "./build-histories.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "../src/data/markets.json");
+const REQUIRE_LIVE = process.env.REQUIRE_LIVE_DATA === "1";
+const WITH_HISTORIES = process.argv.includes("--with-histories");
+const FORCE_SEED = process.argv.includes("--seed");
 
 const WINDOW = 24; // months of history kept for the deep-dive chart
 
@@ -60,7 +64,8 @@ function readingFrom(gaugeOrId, monthly, computed) {
 
 // ── live mode ─────────────────────────────────────────────────────────────--
 async function buildLive() {
-  const { monthly } = await computeAllIndicators();
+  const computed = await computeAllIndicators();
+  const { monthly } = computed;
   const gauges = {};
 
   for (const gauge of Object.values(GAUGES)) {
@@ -68,7 +73,7 @@ async function buildLive() {
     if (series?.length) {
       gauges[gauge.id] = readingFrom(gauge, series, true);
     } else {
-      console.warn(`  ⚠ missing series for gauge ${gauge.id}`);
+      throw new Error(`Missing series for gauge ${gauge.id}`);
     }
   }
 
@@ -78,7 +83,7 @@ async function buildLive() {
     if (g.asOf && g.asOf > asOf) asOf = g.asOf;
   }
 
-  return { gauges, asOf, live: true };
+  return { gauges, asOf, live: true, computed };
 }
 
 // ── seed mode (no network) ──────────────────────────────────────────────────
@@ -109,7 +114,38 @@ function buildSeed() {
     });
     gauges[gauge.id] = readingFrom(gauge, monthly, false); // illustrative
   }
-  return { gauges, asOf: dates[dates.length - 1], live: false };
+  return { gauges, asOf: dates[dates.length - 1], live: false, computed: null };
+}
+
+async function loadExistingLive() {
+  if (FORCE_SEED) return null;
+  try {
+    const existing = JSON.parse(await readFile(OUT, "utf8"));
+    const gaugeIds = Object.keys(GAUGES);
+    if (
+      existing?.meta?.live === true &&
+      existing?.gauges &&
+      gaugeIds.every((id) => existing.gauges[id] && existing.gauges[id].value != null)
+    ) {
+      // Refresh CAPE from local/remote Shiller CSV if newer than committed snapshot
+      try {
+        const shiller = await fetchShillerData();
+        if (shiller.cape?.length) {
+          const latestCape = readingFrom(GAUGES.cape, shiller.cape, true);
+          if (latestCape.asOf > (existing.gauges.cape?.asOf ?? "")) {
+            existing.gauges.cape = latestCape;
+            await writeFile(OUT, JSON.stringify(existing, null, 2) + "\n");
+          }
+        }
+      } catch {
+        // keep committed CAPE as-is
+      }
+      return existing;
+    }
+  } catch {
+    // ignore missing/corrupt file
+  }
+  return null;
 }
 
 // ── main ──────────────────────────────────────────────────────────────────--
@@ -121,30 +157,47 @@ function asOfLabel(iso) {
 
 async function main() {
   let result;
+  let keptExisting = false;
   try {
+    if (FORCE_SEED) throw new Error("--seed requested");
     console.log("▶ markets data — attempting live fetch from FRED & Shiller");
     result = await buildLive();
     console.log("  live fetch succeeded!");
   } catch (err) {
-    console.warn(`  live fetch failed (${err.message}), falling back to seed`);
-    result = buildSeed();
+    if (REQUIRE_LIVE) {
+      throw new Error(`markets live fetch required but failed: ${err.message}`);
+    }
+    const existing = await loadExistingLive();
+    if (existing) {
+      console.warn(`  live fetch unavailable (${err.message}), keeping committed live markets snapshot (${existing.meta.asOfLabel})`);
+      keptExisting = true;
+    } else {
+      console.warn(`  live fetch failed (${err.message}), falling back to seed`);
+      result = buildSeed();
+    }
   }
-  const { gauges, asOf, live } = result;
 
-  const out = {
-    meta: {
-      asOf,
-      asOfLabel: asOfLabel(asOf),
-      generatedAt: new Date().toISOString(),
-      source: "FRED / Shiller",
-      live,
-    },
-    gauges,
-  };
+  if (!keptExisting) {
+    const { gauges, asOf, live } = result;
+    const out = {
+      meta: {
+        asOf,
+        asOfLabel: asOfLabel(asOf),
+        generatedAt: new Date().toISOString(),
+        source: "FRED / Shiller",
+        live,
+      },
+      gauges,
+    };
 
-  await mkdir(dirname(OUT), { recursive: true });
-  await writeFile(OUT, JSON.stringify(out, null, 2) + "\n");
-  console.log(`✓ wrote ${Object.keys(gauges).length} gauges → ${OUT} (as of ${out.meta.asOfLabel})`);
+    await mkdir(dirname(OUT), { recursive: true });
+    await writeFile(OUT, JSON.stringify(out, null, 2) + "\n");
+    console.log(`✓ wrote ${Object.keys(gauges).length} gauges → ${OUT} (as of ${out.meta.asOfLabel})`);
+  }
+
+  if (WITH_HISTORIES) {
+    await runBuildHistories(result?.computed ?? null);
+  }
 }
 
 main().catch((err) => {

@@ -82,11 +82,13 @@ npm run preview
 - Connect this repo to a Cloudflare Pages project; custom domain `econ.kpan.dev`.
 - Build command `npm run build`, output directory `dist`. (`npm run build` runs the
   `prebuild` data + OG step automatically.)
-- Set `FRED_API_KEY` in the Pages **build environment** (build-time only).
-- **Scheduled refresh:** `.github/workflows/refresh.yml` pings a Cloudflare Pages
-  **deploy hook** every weekday evening (the market gauges move daily; a volatility
-  spike shouldn't sit behind a monthly rebuild). Add the hook URL as the GitHub
-  secret `CLOUDFLARE_DEPLOY_HOOK_URL`.
+- Set `FRED_API_KEY` in the Pages **build environment** and as a GitHub Actions
+  repository secret (`FRED_API_KEY`).
+- **Scheduled refresh:** `.github/workflows/refresh.yml` runs every weekday evening,
+  fetches live FRED + Shiller data (`REQUIRE_LIVE_DATA=1`), ignores timestamp-only
+  diffs, and commits updated `src/data/*` snapshots to `main` (triggering Cloudflare
+  Pages rebuilds and keeping GitHub's 60-day schedule timer active). Optionally,
+  `CLOUDFLARE_DEPLOY_HOOK_URL` can also be set to trigger a webhook rebuild.
 
 ## The gauge engine — economy + market cards
 

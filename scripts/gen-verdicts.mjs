@@ -32,29 +32,43 @@ async function loadJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
 }
 
-// Previous verdict state: prefer the live site's copy (the actual previous
-// deploy); fall back to the committed file; start fresh if neither works.
+// Previous verdict state: compare the live site's copy and the committed file,
+// picking whichever was updated more recently so both git-committed refreshes
+// and ad-hoc deploy-hook builds preserve continuity.
 async function loadPrevious() {
+  let liveJson = null;
+  let committedJson = null;
   try {
     const res = await fetch(LIVE_URL, { signal: AbortSignal.timeout(8000) });
     if (res.ok) {
       const json = await res.json();
-      if (json?.cards) {
-        console.log("  previous verdicts: live site");
-        return json;
-      }
+      if (json?.cards) liveJson = json;
     }
   } catch {
-    /* offline / first deploy — fall through */
+    /* offline / first deploy */
   }
   try {
     const json = await loadJson(OUT);
-    console.log("  previous verdicts: committed file");
-    return json;
+    if (json?.cards) committedJson = json;
   } catch {
-    console.log("  previous verdicts: none (fresh start)");
-    return null;
+    /* no committed file */
   }
+
+  if (liveJson && committedJson) {
+    const useCommitted = (committedJson.updated ?? "") > (liveJson.updated ?? "");
+    console.log(`  previous verdicts: ${useCommitted ? "committed file (newer)" : "live site"}`);
+    return useCommitted ? committedJson : liveJson;
+  }
+  if (liveJson) {
+    console.log("  previous verdicts: live site");
+    return liveJson;
+  }
+  if (committedJson) {
+    console.log("  previous verdicts: committed file");
+    return committedJson;
+  }
+  console.log("  previous verdicts: none (fresh start)");
+  return null;
 }
 
 function currentCards(recession, markets) {

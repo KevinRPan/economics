@@ -7,27 +7,22 @@ import recessionData from "../data/recession.json";
 import marketsData from "../data/markets.json";
 import verdictsData from "../data/verdicts.json";
 import { verdict as recessionVerdict } from "../lib/recession.mjs";
-import { C, GAUGES, gaugeVerdict, fmt } from "../lib/gauges.mjs";
+import { C, GAUGES, gaugeVerdict, fmt, formatAsOf } from "../lib/gauges.mjs";
 import type { RecessionData, MarketsData } from "../lib/types";
 
 const recession = recessionData as RecessionData;
 const markets = marketsData as MarketsData;
 const verdicts = verdictsData as { cards?: Record<string, { since?: string; history?: unknown[] }> };
+const isLive = Boolean(recession.meta.live && markets.meta.live);
 
 const nat = recession.regions.national;
 const rv = recessionVerdict(nat.value, nat.prev);
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-function monthYear(iso: string) {
-  const [y, m] = iso.split("-").map(Number);
-  return `${MONTHS[m - 1]} ${y}`;
-}
 
 // A verdict is only "since" a date once a band change has actually been
 // recorded — before that, the honest answer is silence.
 function sinceLabel(id: string) {
   const card = verdicts.cards?.[id];
-  return card?.history?.length && card.since ? `${monthYear(card.since)}` : null;
+  return card?.history?.length && card.since ? `${formatAsOf(card.since, id)}` : null;
 }
 
 // Sparkline geometry: normalized polyline + endpoint dot for a value series.
@@ -58,7 +53,7 @@ const recessionItem: Item = {
   label: rv.label,
   accent: rv.accent,
   value: nat.value.toFixed(2),
-  asOf: monthYear(nat.asOf),
+  asOf: formatAsOf(nat.asOf, "recession"),
   since: sinceLabel("recession"),
   sparkline: spark(nat.series.map((p) => p.sahm).filter((v): v is number => v != null).slice(-24)),
 };
@@ -75,7 +70,7 @@ function gaugeItem(gaugeId: string): Item {
     label: v.label,
     accent: v.accent,
     value: fmt(gauge, r.value),
-    asOf: monthYear(r.asOf),
+    asOf: formatAsOf(r.asOf, gauge.id),
     since: sinceLabel(gauge.id),
     sparkline: spark(r.series.map((p) => p.v)),
   };
@@ -120,10 +115,10 @@ const sections: { title: string; items: Item[] }[] = [
           ← kpan.dev
         </a>
         <span
-          style={`display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono', monospace; font-size:10.5px; color:${C.green}; background:rgba(79,209,168,0.1); border:1px solid rgba(79,209,168,0.25); border-radius:99px; padding:3px 9px;`}
+          style={`display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono', monospace; font-size:10.5px; color:${isLive ? C.green : C.amber}; background:${isLive ? "rgba(79,209,168,0.1)" : "rgba(242,181,68,0.1)"}; border:1px solid ${isLive ? "rgba(79,209,168,0.25)" : "rgba(242,181,68,0.25)"}; border-radius:99px; padding:3px 9px;`}
         >
-          <span style={`width:6px; height:6px; border-radius:99px; background:${C.green}; box-shadow:0 0 6px ${C.green};`}></span>
-          Live FRED Data
+          <span style={`width:6px; height:6px; border-radius:99px; background:${isLive ? C.green : C.amber}; box-shadow:0 0 6px ${isLive ? C.green : C.amber};`}></span>
+          {isLive ? "Live FRED Data" : "Illustrative Seed"}
         </span>
       </div>
       <h1 style={`font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:32px; letter-spacing:-.01em; margin:0 0 6px; color:${C.text};`}>

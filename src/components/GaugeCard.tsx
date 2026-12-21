@@ -3,7 +3,7 @@ import {
   LineChart, Line, XAxis, YAxis, ReferenceLine, ResponsiveContainer, Tooltip,
 } from "recharts";
 import {
-  C, GAUGES, gaugeVerdict, markerPct, bandSegments, fmt, pctileLine,
+  C, GAUGES, gaugeVerdict, markerPct, bandSegments, fmt, pctileLine, formatAsOf,
 } from "../lib/gauges.mjs";
 import type { MarketsData } from "../lib/types";
 
@@ -182,7 +182,7 @@ export default function GaugeCard({ data, gaugeId }: Props) {
             </ul>
 
             <div style={{ marginTop: 14, padding: 10, borderRadius: 9, background: C.raised, fontSize: 11.5, color: C.faint, fontFamily: "JetBrains Mono, monospace", lineHeight: 1.5 }}>
-              {gauge.method.footnote} · data {data.meta.live ? "live from FRED" : "illustrative seed"} · as of {data.meta.asOfLabel}
+              {gauge.method.footnote} · data {data.meta.live ? "live from FRED" : "illustrative seed"} · as of {formatAsOf(r.asOf, gauge.id)}
             </div>
           </div>
         )}
@@ -190,7 +190,7 @@ export default function GaugeCard({ data, gaugeId }: Props) {
         {/* footer */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 16, paddingTop: 12, borderTop: `1px solid ${C.line}` }}>
           <span style={{ fontSize: 10.5, color: C.faint, fontFamily: "JetBrains Mono, monospace" }}>
-            {data.meta.source} · as of {data.meta.asOfLabel} · {r.computed ? "computed" : "illustrative"}
+            {data.meta.source} · as of {formatAsOf(r.asOf, gauge.id)} · {r.computed ? "computed" : "illustrative"}
           </span>
           <button
             onClick={share}

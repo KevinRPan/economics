@@ -14,7 +14,7 @@
    Run: FRED_API_KEY=… node scripts/fetch-data.mjs
 ─────────────────────────────────────────────────────────────────────────── */
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { computeSahm, monthLabel } from "./lib/sahm.mjs";
@@ -24,6 +24,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "../src/data/recession.json");
 const API_KEY = process.env.FRED_API_KEY;
 const FRED = "https://api.stlouisfed.org/fred/series/observations";
+const REQUIRE_LIVE = process.env.REQUIRE_LIVE_DATA === "1";
+const FORCE_SEED = process.argv.includes("--seed");
 
 const SERIES_WINDOW = 24; // months of Sahm history kept for the deep-dive chart
 
@@ -45,11 +47,17 @@ async function fredObservations(seriesId) {
     }
   }
 
-  // Fallback to FRED's public CSV endpoint
+  // Fallback to FRED's public CSV endpoint (with 1 backoff retry for Akamai burst limits)
   const csvUrl = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(seriesId)}`;
-  const res = await fetch(csvUrl, {
+  let res = await fetch(csvUrl, {
     headers: { "User-Agent": "econ.kpan.dev/1.0" },
   });
+  if (!res.ok && (res.status === 403 || res.status === 429 || res.status >= 500)) {
+    await new Promise((r) => setTimeout(r, 450));
+    res = await fetch(csvUrl, {
+      headers: { "User-Agent": "econ.kpan.dev/1.0" },
+    });
+  }
   if (!res.ok) throw new Error(`FRED CSV ${seriesId} → ${res.status} ${res.statusText}`);
   const text = await res.text();
   const lines = text.trim().split("\n");
@@ -92,15 +100,33 @@ function regionFromRates(region, obs, computed) {
 async function buildLive() {
   const regions = {};
   let asOf = null;
-  for (const region of REGIONS) {
-    try {
-      const obs = await fredObservations(region.fred);
-      const rec = regionFromRates(region, obs, true);
-      regions[region.code] = rec;
-      if (region.code === "national") asOf = rec.asOf;
-    } catch (err) {
-      console.error(`  ✗ ${region.code} (${region.fred}): ${err.message}`);
-    }
+  // Fail fast on national first so offline/blocked environments don't try 50 states
+  const natRegion = REGIONS.find((r) => r.code === "national");
+  if (natRegion) {
+    const obs = await fredObservations(natRegion.fred);
+    const rec = regionFromRates(natRegion, obs, true);
+    regions[natRegion.code] = rec;
+    asOf = rec.asOf;
+  }
+
+  const stateRegions = REGIONS.filter((r) => r.code !== "national");
+  const batchSize = API_KEY ? 6 : 1;
+  for (let i = 0; i < stateRegions.length; i += batchSize) {
+    await Promise.all(
+      stateRegions.slice(i, i + batchSize).map(async (region) => {
+        try {
+          const obs = await fredObservations(region.fred);
+          regions[region.code] = regionFromRates(region, obs, true);
+        } catch (err) {
+          console.error(`  ✗ ${region.code} (${region.fred}): ${err.message}`);
+        }
+      })
+    );
+  }
+
+  const missingRegions = REGIONS.map((r) => r.code).filter((code) => !regions[code]);
+  if (missingRegions.length > 0) {
+    throw new Error(`Missing ${missingRegions.length} region(s): ${missingRegions.join(", ")}`);
   }
 
   // Cross-check the computed national figure against FRED's published Sahm.
@@ -194,6 +220,23 @@ function buildSeed() {
   return { regions, asOf: SEED_MONTHS[SEED_MONTHS.length - 1], live: false, crossCheck: {} };
 }
 
+async function loadExistingLive() {
+  if (FORCE_SEED) return null;
+  try {
+    const existing = JSON.parse(await readFile(OUT, "utf8"));
+    if (
+      existing?.meta?.live === true &&
+      existing?.regions &&
+      REGIONS.every((r) => existing.regions[r.code] && existing.regions[r.code].value != null)
+    ) {
+      return existing;
+    }
+  } catch {
+    // ignore missing/corrupt file
+  }
+  return null;
+}
+
 // ── main ────────────────────────────────────────────────────────────────────
 function asOfLabel(iso) {
   const [y, m] = iso.split("-").map(Number);
@@ -204,11 +247,20 @@ function asOfLabel(iso) {
 async function main() {
   let result;
   try {
+    if (FORCE_SEED) throw new Error("--seed requested");
     console.log("▶ recession data — attempting live fetch from FRED");
     result = await buildLive();
     if (!result.regions.national) throw new Error("National unemployment series missing");
     console.log("  live fetch succeeded!");
   } catch (err) {
+    if (REQUIRE_LIVE) {
+      throw new Error(`recession live fetch required but failed: ${err.message}`);
+    }
+    const existing = await loadExistingLive();
+    if (existing) {
+      console.warn(`  live fetch unavailable (${err.message}), keeping committed live recession snapshot (${existing.meta.asOfLabel})`);
+      return;
+    }
     console.warn(`  live fetch failed (${err.message}), falling back to seed`);
     result = buildSeed();
   }

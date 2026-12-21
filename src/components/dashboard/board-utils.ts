@@ -1,4 +1,4 @@
-import { GAUGES, gaugeVerdict, fmt, pctileLine, C } from "../../lib/gauges.mjs";
+import { GAUGES, gaugeVerdict, fmt, pctileLine, formatAsOf, C } from "../../lib/gauges.mjs";
 import { verdict as recessionVerdict } from "../../lib/recession.mjs";
 import { CATALOG } from "../../lib/board.mjs";
 import type { MarketsData, RecessionData } from "../../lib/types";
@@ -68,7 +68,7 @@ export function computeSparkline(values: number[], w = 84, h = 26, pad = 3): Spa
 
 export function sinceLabel(id: string, verdicts: any): string | null {
   const card = verdicts?.cards?.[id];
-  return card?.history?.length && card.since ? monthYear(card.since) : null;
+  return card?.history?.length && card.since ? formatAsOf(card.since, id) : null;
 }
 
 /**
@@ -104,7 +104,7 @@ export function getTileData(
       label: rv.label,
       accent: rv.accent,
       value: nat.value.toFixed(2),
-      asOf: monthYear(nat.asOf),
+      asOf: formatAsOf(nat.asOf, "recession"),
       since: sinceLabel("recession", verdicts),
       pctileLine: null,
       series,
@@ -152,7 +152,7 @@ export function getTileData(
     label,
     accent,
     value: formattedValue,
-    asOf: monthYear(r.asOf),
+    asOf: formatAsOf(r.asOf, id),
     since: sinceLabel(id, verdicts),
     pctileLine: pctileLine(r),
     series,
