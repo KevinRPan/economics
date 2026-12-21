@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-21T02:36:18.792Z",
+  "updated": "2026-12-21T02:58:51.434Z",
   "live": true,
   "cards": {
     "recession": {
       "key": "clear",
       "label": "Clear",
       "value": 0,
-      "asOf": "2026-09-01",
+      "asOf": "2026-11-01",
       "since": "2026-03-01",
       "history": []
     },
     "curve": {
-      "key": "normal",
-      "label": "Normal",
-      "value": 0.88,
-      "asOf": "2026-10-19",
-      "since": "2026-09-11",
+      "key": "flat",
+      "label": "Flat",
+      "value": 0.56,
+      "asOf": "2026-12-18",
+      "since": "2026-12-18",
       "history": [
         {
           "date": "2026-09-11",
@@ -24,6 +24,14 @@
           "to": "normal",
           "label": "Normal",
           "value": 0.89
+        },
+        {
+          "date": "2026-12-18",
+          "from": "normal",
+          "fromLabel": "Normal",
+          "to": "flat",
+          "label": "Flat",
+          "value": 0.56
         }
       ]
     },
@@ -31,7 +39,7 @@
       "key": "elevated",
       "label": "Elevated",
       "value": 3.7,
-      "asOf": "2026-09-01",
+      "asOf": "2026-11-01",
       "since": "2026-05-01",
       "history": [
         {
@@ -48,7 +56,7 @@
       "key": "slipping",
       "label": "Slipping",
       "value": -0.4,
-      "asOf": "2026-09-01",
+      "asOf": "2026-11-01",
       "since": "2026-09-01",
       "history": [
         {
@@ -78,11 +86,11 @@
       ]
     },
     "housing": {
-      "key": "burdened",
-      "label": "Cost-burdened",
-      "value": 31.2,
-      "asOf": "2026-10-15",
-      "since": "2026-09-10",
+      "key": "stretched",
+      "label": "Stretched",
+      "value": 29.2,
+      "asOf": "2026-12-17",
+      "since": "2026-12-17",
       "history": [
         {
           "date": "2026-07-02",
@@ -99,14 +107,22 @@
           "to": "burdened",
           "label": "Cost-burdened",
           "value": 30.6
+        },
+        {
+          "date": "2026-12-17",
+          "from": "burdened",
+          "fromLabel": "Cost-burdened",
+          "to": "stretched",
+          "label": "Stretched",
+          "value": 29.2
         }
       ]
     },
     "stress": {
       "key": "normal",
       "label": "Normal",
-      "value": 2.9,
-      "asOf": "2026-04-01",
+      "value": 2.8,
+      "asOf": "2026-07-01",
       "since": "2026-01-01",
       "history": [
         {
@@ -122,8 +138,8 @@
     "mood": {
       "key": "mania",
       "label": "Mania",
-      "value": 84,
-      "asOf": "2026-10-16",
+      "value": 82,
+      "asOf": "2026-12-17",
       "since": "2026-07-01",
       "history": [
         {
@@ -140,7 +156,7 @@
       "key": "mania",
       "label": "Mania",
       "value": 255,
-      "asOf": "2026-04-01",
+      "asOf": "2026-07-01",
       "since": "2026-04-01",
       "history": [
         {
@@ -164,8 +180,8 @@
     "vix": {
       "key": "normal",
       "label": "Normal",
-      "value": 20,
-      "asOf": "2026-10-16",
+      "value": 20.4,
+      "asOf": "2026-12-17",
       "since": "2026-09-10",
       "history": [
         {
@@ -181,8 +197,8 @@
     "credit": {
       "key": "riskon",
       "label": "Risk-on",
-      "value": 3.31,
-      "asOf": "2026-10-16",
+      "value": 3.71,
+      "asOf": "2026-12-17",
       "since": "2026-10-16",
       "history": [
         {
@@ -206,120 +222,174 @@
     "claims": {
       "key": "very_low",
       "label": "Very low",
-      "value": 199,
-      "asOf": "2026-10-10",
+      "value": 188,
+      "asOf": "2026-12-12",
       "since": "2026-10-10",
       "history": []
     },
     "payrolls": {
       "key": "stalling",
       "label": "Stalling",
-      "value": 51,
-      "asOf": "2026-09-01",
+      "value": 47,
+      "asOf": "2026-11-01",
       "since": "2026-09-01",
       "history": []
     },
     "openings": {
       "key": "balanced",
       "label": "Balanced",
-      "value": 1.01,
-      "asOf": "2026-08-01",
+      "value": 1.09,
+      "asOf": "2026-10-01",
       "since": "2026-08-01",
       "history": []
     },
     "quits": {
-      "key": "cautious",
-      "label": "Cautious",
-      "value": 1.9,
-      "asOf": "2026-08-01",
-      "since": "2026-08-01",
-      "history": []
+      "key": "normal",
+      "label": "Normal",
+      "value": 2.1,
+      "asOf": "2026-10-01",
+      "since": "2026-10-01",
+      "history": [
+        {
+          "date": "2026-10-01",
+          "from": "cautious",
+          "fromLabel": "Cautious",
+          "to": "normal",
+          "label": "Normal",
+          "value": 2.1
+        }
+      ]
     },
     "gdp": {
       "key": "moderate",
       "label": "Moderate",
-      "value": 2.2,
-      "asOf": "2026-09-01",
+      "value": 2.3,
+      "asOf": "2026-11-01",
       "since": "2026-09-01",
       "history": []
     },
     "indpro": {
       "key": "modest",
       "label": "Modest",
-      "value": 2.2,
-      "asOf": "2026-09-01",
+      "value": 1.8,
+      "asOf": "2026-11-01",
       "since": "2026-09-01",
       "history": []
     },
     "retail": {
-      "key": "strong",
-      "label": "Strong",
-      "value": 2.5,
-      "asOf": "2026-09-01",
-      "since": "2026-09-01",
-      "history": []
+      "key": "moderate",
+      "label": "Moderate",
+      "value": 2.4,
+      "asOf": "2026-11-01",
+      "since": "2026-11-01",
+      "history": [
+        {
+          "date": "2026-11-01",
+          "from": "strong",
+          "fromLabel": "Strong",
+          "to": "moderate",
+          "label": "Moderate",
+          "value": 2.4
+        }
+      ]
     },
     "permits": {
-      "key": "normal",
-      "label": "Normal",
-      "value": 1403,
-      "asOf": "2026-08-01",
-      "since": "2026-08-01",
-      "history": []
+      "key": "slow",
+      "label": "Slow",
+      "value": 1191,
+      "asOf": "2026-11-01",
+      "since": "2026-11-01",
+      "history": [
+        {
+          "date": "2026-11-01",
+          "from": "normal",
+          "fromLabel": "Normal",
+          "to": "slow",
+          "label": "Slow",
+          "value": 1191
+        }
+      ]
     },
     "fedfunds": {
       "key": "restrictive",
       "label": "Restrictive",
-      "value": 3.75,
-      "asOf": "2026-09-01",
+      "value": 3.88,
+      "asOf": "2026-11-01",
       "since": "2026-09-01",
       "history": []
     },
     "corepce": {
       "key": "elevated",
       "label": "Elevated",
-      "value": 3,
-      "asOf": "2026-08-01",
+      "value": 3.3,
+      "asOf": "2026-10-01",
       "since": "2026-08-01",
       "history": []
     },
     "breakeven": {
       "key": "normal",
       "label": "Normal",
-      "value": 2.35,
-      "asOf": "2026-10-19",
+      "value": 2.14,
+      "asOf": "2026-12-18",
       "since": "2026-10-19",
       "history": []
     },
     "gas": {
-      "key": "painful",
-      "label": "Painful",
-      "value": 4.34,
-      "asOf": "2026-10-12",
-      "since": "2026-10-12",
-      "history": []
+      "key": "elevated",
+      "label": "Elevated",
+      "value": 3.43,
+      "asOf": "2026-12-14",
+      "since": "2026-12-14",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "from": "painful",
+          "fromLabel": "Painful",
+          "to": "elevated",
+          "label": "Elevated",
+          "value": 3.43
+        }
+      ]
     },
     "oil": {
-      "key": "spike",
-      "label": "Spike",
-      "value": 102,
-      "asOf": "2026-10-14",
-      "since": "2026-10-14",
-      "history": []
+      "key": "normal",
+      "label": "Normal",
+      "value": 78,
+      "asOf": "2026-12-15",
+      "since": "2026-12-15",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": "spike",
+          "fromLabel": "Spike",
+          "to": "normal",
+          "label": "Normal",
+          "value": 78
+        }
+      ]
     },
     "dollar": {
-      "key": "stable",
-      "label": "Stable",
-      "value": 0,
-      "asOf": "2026-10-16",
-      "since": "2026-10-16",
-      "history": []
+      "key": "strong",
+      "label": "Strong",
+      "value": 4.5,
+      "asOf": "2026-12-11",
+      "since": "2026-12-11",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "from": "stable",
+          "fromLabel": "Stable",
+          "to": "strong",
+          "label": "Strong",
+          "value": 4.5
+        }
+      ]
     },
     "savings": {
       "key": "low",
       "label": "Thin cushion",
       "value": 4.1,
-      "asOf": "2026-08-01",
+      "asOf": "2026-10-01",
       "since": "2026-08-01",
       "history": []
     },
@@ -327,15 +397,15 @@
       "key": "grim",
       "label": "Grim",
       "value": 52,
-      "asOf": "2026-08-01",
+      "asOf": "2026-11-01",
       "since": "2026-08-01",
       "history": []
     },
     "nfci": {
       "key": "easy",
       "label": "Accommodative",
-      "value": -0.5,
-      "asOf": "2026-10-09",
+      "value": -0.43,
+      "asOf": "2026-12-11",
       "since": "2026-10-09",
       "history": []
     },
