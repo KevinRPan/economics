@@ -3,7 +3,7 @@
     "trigger": 0.5,
     "asOf": "2026-11-01",
     "asOfLabel": "Nov 2026",
-    "generatedAt": "2026-12-22T04:03:38.706Z",
+    "generatedAt": "2026-12-23T03:30:28.826Z",
     "source": "BLS / FRED",
     "live": true,
     "crossCheck": {
@@ -547,113 +547,6 @@
         }
       ]
     },
-    "CA": {
-      "code": "CA",
-      "slug": "ca",
-      "name": "California",
-      "value": 0,
-      "prev": 0,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.37
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.33
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.3
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.23
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "May 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0.17
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0.13
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0.07
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0.03
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0
-        },
-        {
-          "t": "May 26",
-          "sahm": 0
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0
-        }
-      ]
-    },
     "CO": {
       "code": "CO",
       "slug": "co",
@@ -758,6 +651,113 @@
         {
           "t": "Nov 26",
           "sahm": 0.5
+        }
+      ]
+    },
+    "CA": {
+      "code": "CA",
+      "slug": "ca",
+      "name": "California",
+      "value": 0,
+      "prev": 0,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.37
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.33
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 0.3
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.27
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 0.23
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 0.2
+        },
+        {
+          "t": "May 25",
+          "sahm": 0.2
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0.17
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0.1
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.1
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.1
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0.1
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0.07
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0.03
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0
+        },
+        {
+          "t": "May 26",
+          "sahm": 0
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0
         }
       ]
     },
@@ -975,113 +975,6 @@
         }
       ]
     },
-    "GA": {
-      "code": "GA",
-      "slug": "ga",
-      "name": "Georgia",
-      "value": 0.07,
-      "prev": 0,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.27
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.23
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.17
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0
-        },
-        {
-          "t": "May 25",
-          "sahm": 0
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.03
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.07
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0.13
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0.17
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0.2
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0.23
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0.23
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0.23
-        },
-        {
-          "t": "May 26",
-          "sahm": 0.17
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0.13
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0.07
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0.07
-        }
-      ]
-    },
     "FL": {
       "code": "FL",
       "slug": "fl",
@@ -1186,6 +1079,113 @@
         {
           "t": "Nov 26",
           "sahm": 0
+        }
+      ]
+    },
+    "GA": {
+      "code": "GA",
+      "slug": "ga",
+      "name": "Georgia",
+      "value": 0.07,
+      "prev": 0,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.27
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.23
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 0.2
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.17
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 0.1
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 0
+        },
+        {
+          "t": "May 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0.03
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.07
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0.17
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0.23
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0.23
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0.23
+        },
+        {
+          "t": "May 26",
+          "sahm": 0.17
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0.13
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0.07
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0.07
         }
       ]
     },
@@ -1403,113 +1403,6 @@
         }
       ]
     },
-    "IN": {
-      "code": "IN",
-      "slug": "in",
-      "name": "Indiana",
-      "value": 0.13,
-      "prev": 0.07,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.53
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.4
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0
-        },
-        {
-          "t": "May 25",
-          "sahm": 0
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0
-        },
-        {
-          "t": "May 26",
-          "sahm": 0
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0.03
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0.07
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0.13
-        }
-      ]
-    },
     "IL": {
       "code": "IL",
       "slug": "il",
@@ -1614,6 +1507,113 @@
         {
           "t": "Nov 26",
           "sahm": 0
+        }
+      ]
+    },
+    "IN": {
+      "code": "IN",
+      "slug": "in",
+      "name": "Indiana",
+      "value": 0.13,
+      "prev": 0.07,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.53
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.4
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 0.27
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.1
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 0
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 0
+        },
+        {
+          "t": "May 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0
+        },
+        {
+          "t": "May 26",
+          "sahm": 0
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0.03
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0.07
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0.13
         }
       ]
     },
@@ -2045,113 +2045,6 @@
         }
       ]
     },
-    "ME": {
-      "code": "ME",
-      "slug": "me",
-      "name": "Maine",
-      "value": 0.2,
-      "prev": 0.17,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.37
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.43
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.47
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.5
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.5
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0.47
-        },
-        {
-          "t": "May 25",
-          "sahm": 0.43
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0.37
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0.3
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.23
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.17
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0.13
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0.07
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0.03
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0
-        },
-        {
-          "t": "May 26",
-          "sahm": 0
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0.03
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0.1
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0.17
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0.2
-        }
-      ]
-    },
     "MD": {
       "code": "MD",
       "slug": "md",
@@ -2256,6 +2149,113 @@
         {
           "t": "Nov 26",
           "sahm": 0
+        }
+      ]
+    },
+    "ME": {
+      "code": "ME",
+      "slug": "me",
+      "name": "Maine",
+      "value": 0.2,
+      "prev": 0.17,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.37
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.43
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 0.47
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.5
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 0.5
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 0.47
+        },
+        {
+          "t": "May 25",
+          "sahm": 0.43
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0.37
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0.3
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0.23
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.17
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0.07
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0.03
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0
+        },
+        {
+          "t": "May 26",
+          "sahm": 0
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0.03
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0.1
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0.17
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0.2
         }
       ]
     },
@@ -2473,6 +2473,113 @@
         }
       ]
     },
+    "MS": {
+      "code": "MS",
+      "slug": "ms",
+      "name": "Mississippi",
+      "value": 0.03,
+      "prev": 0,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.77
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.9
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 1
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 1.07
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 1.1
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 1.07
+        },
+        {
+          "t": "May 25",
+          "sahm": 1
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0.83
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0.67
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0.47
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.3
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0.03
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0.1
+        },
+        {
+          "t": "May 26",
+          "sahm": 0.13
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0.13
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0.07
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0.03
+        }
+      ]
+    },
     "MN": {
       "code": "MN",
       "slug": "mn",
@@ -2580,10 +2687,10 @@
         }
       ]
     },
-    "MS": {
-      "code": "MS",
-      "slug": "ms",
-      "name": "Mississippi",
+    "MO": {
+      "code": "MO",
+      "slug": "mo",
+      "name": "Missouri",
       "value": 0.03,
       "prev": 0,
       "computed": true,
@@ -2591,59 +2698,59 @@
       "series": [
         {
           "t": "Nov 24",
-          "sahm": 0.77
+          "sahm": 0.33
         },
         {
           "t": "Dec 24",
-          "sahm": 0.9
+          "sahm": 0.33
         },
         {
           "t": "Jan 25",
-          "sahm": 1
+          "sahm": 0.37
         },
         {
           "t": "Feb 25",
-          "sahm": 1.07
+          "sahm": 0.37
         },
         {
           "t": "Mar 25",
-          "sahm": 1.1
+          "sahm": 0.37
         },
         {
           "t": "Apr 25",
-          "sahm": 1.07
+          "sahm": 0.33
         },
         {
           "t": "May 25",
-          "sahm": 1
+          "sahm": 0.27
         },
         {
           "t": "Jun 25",
-          "sahm": 0.83
+          "sahm": 0.27
         },
         {
           "t": "Jul 25",
-          "sahm": 0.67
+          "sahm": 0.27
         },
         {
           "t": "Aug 25",
-          "sahm": 0.47
+          "sahm": 0.27
         },
         {
           "t": "Sep 25",
-          "sahm": 0.3
+          "sahm": 0.23
         },
         {
           "t": "Nov 25",
-          "sahm": 0.13
+          "sahm": 0.2
         },
         {
           "t": "Dec 25",
-          "sahm": 0
+          "sahm": 0.13
         },
         {
           "t": "Jan 26",
-          "sahm": 0
+          "sahm": 0.07
         },
         {
           "t": "Feb 26",
@@ -2651,23 +2758,23 @@
         },
         {
           "t": "Mar 26",
-          "sahm": 0.03
+          "sahm": 0
         },
         {
           "t": "Apr 26",
-          "sahm": 0.1
+          "sahm": 0
         },
         {
           "t": "May 26",
-          "sahm": 0.13
+          "sahm": 0
         },
         {
           "t": "Jun 26",
-          "sahm": 0.13
+          "sahm": 0
         },
         {
           "t": "Jul 26",
-          "sahm": 0.07
+          "sahm": 0
         },
         {
           "t": "Aug 26",
@@ -2794,86 +2901,86 @@
         }
       ]
     },
-    "MO": {
-      "code": "MO",
-      "slug": "mo",
-      "name": "Missouri",
-      "value": 0.03,
+    "NV": {
+      "code": "NV",
+      "slug": "nv",
+      "name": "Nevada",
+      "value": 0,
       "prev": 0,
       "computed": true,
       "asOf": "2026-11-01",
       "series": [
         {
           "t": "Nov 24",
-          "sahm": 0.33
+          "sahm": 0.27
         },
         {
           "t": "Dec 24",
-          "sahm": 0.33
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.37
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.37
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.37
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0.33
-        },
-        {
-          "t": "May 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Sep 25",
           "sahm": 0.23
         },
         {
-          "t": "Nov 25",
+          "t": "Jan 25",
           "sahm": 0.2
         },
         {
-          "t": "Dec 25",
-          "sahm": 0.13
+          "t": "Feb 25",
+          "sahm": 0.17
         },
         {
-          "t": "Jan 26",
+          "t": "Mar 25",
           "sahm": 0.07
         },
         {
-          "t": "Feb 26",
+          "t": "Apr 25",
           "sahm": 0
+        },
+        {
+          "t": "May 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0.03
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0.07
         },
         {
           "t": "Mar 26",
-          "sahm": 0
+          "sahm": 0.1
         },
         {
           "t": "Apr 26",
-          "sahm": 0
+          "sahm": 0.1
         },
         {
           "t": "May 26",
-          "sahm": 0
+          "sahm": 0.07
         },
         {
           "t": "Jun 26",
@@ -2897,7 +3004,7 @@
         },
         {
           "t": "Nov 26",
-          "sahm": 0.03
+          "sahm": 0
         }
       ]
     },
@@ -3008,10 +3115,10 @@
         }
       ]
     },
-    "NV": {
-      "code": "NV",
-      "slug": "nv",
-      "name": "Nevada",
+    "NJ": {
+      "code": "NJ",
+      "slug": "nj",
+      "name": "New Jersey",
       "value": 0,
       "prev": 0,
       "computed": true,
@@ -3019,75 +3126,75 @@
       "series": [
         {
           "t": "Nov 24",
-          "sahm": 0.27
-        },
-        {
-          "t": "Dec 24",
           "sahm": 0.23
         },
         {
+          "t": "Dec 24",
+          "sahm": 0.27
+        },
+        {
           "t": "Jan 25",
-          "sahm": 0.2
+          "sahm": 0.33
         },
         {
           "t": "Feb 25",
-          "sahm": 0.17
+          "sahm": 0.4
         },
         {
           "t": "Mar 25",
-          "sahm": 0.07
+          "sahm": 0.47
         },
         {
           "t": "Apr 25",
-          "sahm": 0
+          "sahm": 0.5
         },
         {
           "t": "May 25",
-          "sahm": 0
+          "sahm": 0.53
         },
         {
           "t": "Jun 25",
-          "sahm": 0
+          "sahm": 0.6
         },
         {
           "t": "Jul 25",
-          "sahm": 0
+          "sahm": 0.7
         },
         {
           "t": "Aug 25",
-          "sahm": 0
+          "sahm": 0.77
         },
         {
           "t": "Sep 25",
-          "sahm": 0
+          "sahm": 0.8
         },
         {
           "t": "Nov 25",
-          "sahm": 0
+          "sahm": 0.73
         },
         {
           "t": "Dec 25",
-          "sahm": 0
+          "sahm": 0.67
         },
         {
           "t": "Jan 26",
-          "sahm": 0.03
+          "sahm": 0.5
         },
         {
           "t": "Feb 26",
-          "sahm": 0.07
+          "sahm": 0.33
         },
         {
           "t": "Mar 26",
-          "sahm": 0.1
+          "sahm": 0.07
         },
         {
           "t": "Apr 26",
-          "sahm": 0.1
+          "sahm": 0
         },
         {
           "t": "May 26",
-          "sahm": 0.07
+          "sahm": 0
         },
         {
           "t": "Jun 26",
@@ -3222,110 +3329,110 @@
         }
       ]
     },
-    "NJ": {
-      "code": "NJ",
-      "slug": "nj",
-      "name": "New Jersey",
-      "value": 0,
-      "prev": 0,
+    "NM": {
+      "code": "NM",
+      "slug": "nm",
+      "name": "New Mexico",
+      "value": 0.47,
+      "prev": 0.53,
       "computed": true,
       "asOf": "2026-11-01",
       "series": [
         {
           "t": "Nov 24",
-          "sahm": 0.23
+          "sahm": 0.43
         },
         {
           "t": "Dec 24",
-          "sahm": 0.27
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.33
-        },
-        {
-          "t": "Feb 25",
           "sahm": 0.4
         },
         {
+          "t": "Jan 25",
+          "sahm": 0.37
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.3
+        },
+        {
           "t": "Mar 25",
-          "sahm": 0.47
+          "sahm": 0.2
         },
         {
           "t": "Apr 25",
-          "sahm": 0.5
+          "sahm": 0.1
         },
         {
           "t": "May 25",
-          "sahm": 0.53
+          "sahm": 0
         },
         {
           "t": "Jun 25",
-          "sahm": 0.6
+          "sahm": 0
         },
         {
           "t": "Jul 25",
-          "sahm": 0.7
+          "sahm": 0
         },
         {
           "t": "Aug 25",
-          "sahm": 0.77
+          "sahm": 0.03
         },
         {
           "t": "Sep 25",
-          "sahm": 0.8
+          "sahm": 0.1
         },
         {
           "t": "Nov 25",
-          "sahm": 0.73
+          "sahm": 0.2
         },
         {
           "t": "Dec 25",
-          "sahm": 0.67
+          "sahm": 0.27
         },
         {
           "t": "Jan 26",
-          "sahm": 0.5
+          "sahm": 0.37
         },
         {
           "t": "Feb 26",
-          "sahm": 0.33
+          "sahm": 0.5
         },
         {
           "t": "Mar 26",
-          "sahm": 0.07
+          "sahm": 0.67
         },
         {
           "t": "Apr 26",
-          "sahm": 0
+          "sahm": 0.8
         },
         {
           "t": "May 26",
-          "sahm": 0
+          "sahm": 0.87
         },
         {
           "t": "Jun 26",
-          "sahm": 0
+          "sahm": 0.87
         },
         {
           "t": "Jul 26",
-          "sahm": 0
+          "sahm": 0.83
         },
         {
           "t": "Aug 26",
-          "sahm": 0
+          "sahm": 0.73
         },
         {
           "t": "Sep 26",
-          "sahm": 0
+          "sahm": 0.63
         },
         {
           "t": "Oct 26",
-          "sahm": 0
+          "sahm": 0.53
         },
         {
           "t": "Nov 26",
-          "sahm": 0
+          "sahm": 0.47
         }
       ]
     },
@@ -3433,113 +3540,6 @@
         {
           "t": "Nov 26",
           "sahm": 0
-        }
-      ]
-    },
-    "NM": {
-      "code": "NM",
-      "slug": "nm",
-      "name": "New Mexico",
-      "value": 0.47,
-      "prev": 0.53,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.43
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.4
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.37
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.3
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "May 25",
-          "sahm": 0
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.03
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.1
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0.37
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0.5
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0.67
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0.8
-        },
-        {
-          "t": "May 26",
-          "sahm": 0.87
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0.87
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0.83
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0.73
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0.63
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0.53
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0.47
         }
       ]
     },
@@ -3971,113 +3971,6 @@
         }
       ]
     },
-    "OR": {
-      "code": "OR",
-      "slug": "or",
-      "name": "Oregon",
-      "value": 0,
-      "prev": 0,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.43
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.47
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.57
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.67
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.73
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0.8
-        },
-        {
-          "t": "May 25",
-          "sahm": 0.9
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0.97
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 1
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.97
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.93
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0.87
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0.77
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0.6
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0.43
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0.3
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0.2
-        },
-        {
-          "t": "May 26",
-          "sahm": 0.1
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0.03
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0
-        }
-      ]
-    },
     "PA": {
       "code": "PA",
       "slug": "pa",
@@ -4162,6 +4055,113 @@
         {
           "t": "Jun 26",
           "sahm": 0
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0
+        }
+      ]
+    },
+    "OR": {
+      "code": "OR",
+      "slug": "or",
+      "name": "Oregon",
+      "value": 0,
+      "prev": 0,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.43
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.47
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 0.57
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.67
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 0.73
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 0.8
+        },
+        {
+          "t": "May 25",
+          "sahm": 0.9
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0.97
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 1
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0.97
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.93
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.87
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0.77
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0.6
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0.43
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0.3
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "May 26",
+          "sahm": 0.1
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0.03
         },
         {
           "t": "Jul 26",
@@ -4399,113 +4399,6 @@
         }
       ]
     },
-    "SD": {
-      "code": "SD",
-      "slug": "sd",
-      "name": "South Dakota",
-      "value": 0,
-      "prev": 0,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.17
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.17
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.23
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0.23
-        },
-        {
-          "t": "May 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0.17
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.17
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.17
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0.23
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0.27
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0.27
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0.27
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0.27
-        },
-        {
-          "t": "May 26",
-          "sahm": 0.2
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0.1
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0.03
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0
-        }
-      ]
-    },
     "TN": {
       "code": "TN",
       "slug": "tn",
@@ -4613,18 +4506,18 @@
         }
       ]
     },
-    "TX": {
-      "code": "TX",
-      "slug": "tx",
-      "name": "Texas",
-      "value": 0.07,
-      "prev": 0.13,
+    "SD": {
+      "code": "SD",
+      "slug": "sd",
+      "name": "South Dakota",
+      "value": 0,
+      "prev": 0,
       "computed": true,
       "asOf": "2026-11-01",
       "series": [
         {
           "t": "Nov 24",
-          "sahm": 0.2
+          "sahm": 0.17
         },
         {
           "t": "Dec 24",
@@ -4632,63 +4525,63 @@
         },
         {
           "t": "Jan 25",
-          "sahm": 0.13
+          "sahm": 0.2
         },
         {
           "t": "Feb 25",
-          "sahm": 0.1
+          "sahm": 0.23
         },
         {
           "t": "Mar 25",
-          "sahm": 0.07
+          "sahm": 0.27
         },
         {
           "t": "Apr 25",
-          "sahm": 0.03
+          "sahm": 0.23
         },
         {
           "t": "May 25",
-          "sahm": 0
+          "sahm": 0.2
         },
         {
           "t": "Jun 25",
-          "sahm": 0
+          "sahm": 0.2
         },
         {
           "t": "Jul 25",
-          "sahm": 0.03
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.07
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.13
-        },
-        {
-          "t": "Nov 25",
           "sahm": 0.17
         },
         {
+          "t": "Aug 25",
+          "sahm": 0.17
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.17
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.23
+        },
+        {
           "t": "Dec 25",
-          "sahm": 0.2
+          "sahm": 0.27
         },
         {
           "t": "Jan 26",
-          "sahm": 0.2
+          "sahm": 0.27
         },
         {
           "t": "Feb 26",
-          "sahm": 0.2
+          "sahm": 0.27
         },
         {
           "t": "Mar 26",
-          "sahm": 0.2
+          "sahm": 0.27
         },
         {
           "t": "Apr 26",
-          "sahm": 0.2
+          "sahm": 0.27
         },
         {
           "t": "May 26",
@@ -4696,27 +4589,27 @@
         },
         {
           "t": "Jun 26",
-          "sahm": 0.23
+          "sahm": 0.1
         },
         {
           "t": "Jul 26",
-          "sahm": 0.27
+          "sahm": 0.03
         },
         {
           "t": "Aug 26",
-          "sahm": 0.27
+          "sahm": 0
         },
         {
           "t": "Sep 26",
-          "sahm": 0.2
+          "sahm": 0
         },
         {
           "t": "Oct 26",
-          "sahm": 0.13
+          "sahm": 0
         },
         {
           "t": "Nov 26",
-          "sahm": 0.07
+          "sahm": 0
         }
       ]
     },
@@ -4824,6 +4717,113 @@
         {
           "t": "Nov 26",
           "sahm": 0
+        }
+      ]
+    },
+    "TX": {
+      "code": "TX",
+      "slug": "tx",
+      "name": "Texas",
+      "value": 0.07,
+      "prev": 0.13,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.2
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.17
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.1
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 0.07
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 0.03
+        },
+        {
+          "t": "May 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0.03
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0.07
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.17
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0.2
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "May 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0.23
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0.27
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0.27
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0.2
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0.13
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0.07
         }
       ]
     },
@@ -5255,113 +5255,6 @@
         }
       ]
     },
-    "WY": {
-      "code": "WY",
-      "slug": "wy",
-      "name": "Wyoming",
-      "value": 0.1,
-      "prev": 0.03,
-      "computed": true,
-      "asOf": "2026-11-01",
-      "series": [
-        {
-          "t": "Nov 24",
-          "sahm": 0.5
-        },
-        {
-          "t": "Dec 24",
-          "sahm": 0.5
-        },
-        {
-          "t": "Jan 25",
-          "sahm": 0.43
-        },
-        {
-          "t": "Feb 25",
-          "sahm": 0.37
-        },
-        {
-          "t": "Mar 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Apr 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "May 25",
-          "sahm": 0.13
-        },
-        {
-          "t": "Jun 25",
-          "sahm": 0.07
-        },
-        {
-          "t": "Jul 25",
-          "sahm": 0.07
-        },
-        {
-          "t": "Aug 25",
-          "sahm": 0.07
-        },
-        {
-          "t": "Sep 25",
-          "sahm": 0.13
-        },
-        {
-          "t": "Nov 25",
-          "sahm": 0.2
-        },
-        {
-          "t": "Dec 25",
-          "sahm": 0.27
-        },
-        {
-          "t": "Jan 26",
-          "sahm": 0.33
-        },
-        {
-          "t": "Feb 26",
-          "sahm": 0.37
-        },
-        {
-          "t": "Mar 26",
-          "sahm": 0.4
-        },
-        {
-          "t": "Apr 26",
-          "sahm": 0.37
-        },
-        {
-          "t": "May 26",
-          "sahm": 0.3
-        },
-        {
-          "t": "Jun 26",
-          "sahm": 0.17
-        },
-        {
-          "t": "Jul 26",
-          "sahm": 0
-        },
-        {
-          "t": "Aug 26",
-          "sahm": 0
-        },
-        {
-          "t": "Sep 26",
-          "sahm": 0
-        },
-        {
-          "t": "Oct 26",
-          "sahm": 0.03
-        },
-        {
-          "t": "Nov 26",
-          "sahm": 0.1
-        }
-      ]
-    },
     "WI": {
       "code": "WI",
       "slug": "wi",
@@ -5462,6 +5355,113 @@
         {
           "t": "Oct 26",
           "sahm": 0.1
+        },
+        {
+          "t": "Nov 26",
+          "sahm": 0.1
+        }
+      ]
+    },
+    "WY": {
+      "code": "WY",
+      "slug": "wy",
+      "name": "Wyoming",
+      "value": 0.1,
+      "prev": 0.03,
+      "computed": true,
+      "asOf": "2026-11-01",
+      "series": [
+        {
+          "t": "Nov 24",
+          "sahm": 0.5
+        },
+        {
+          "t": "Dec 24",
+          "sahm": 0.5
+        },
+        {
+          "t": "Jan 25",
+          "sahm": 0.43
+        },
+        {
+          "t": "Feb 25",
+          "sahm": 0.37
+        },
+        {
+          "t": "Mar 25",
+          "sahm": 0.27
+        },
+        {
+          "t": "Apr 25",
+          "sahm": 0.2
+        },
+        {
+          "t": "May 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Jun 25",
+          "sahm": 0.07
+        },
+        {
+          "t": "Jul 25",
+          "sahm": 0.07
+        },
+        {
+          "t": "Aug 25",
+          "sahm": 0.07
+        },
+        {
+          "t": "Sep 25",
+          "sahm": 0.13
+        },
+        {
+          "t": "Nov 25",
+          "sahm": 0.2
+        },
+        {
+          "t": "Dec 25",
+          "sahm": 0.27
+        },
+        {
+          "t": "Jan 26",
+          "sahm": 0.33
+        },
+        {
+          "t": "Feb 26",
+          "sahm": 0.37
+        },
+        {
+          "t": "Mar 26",
+          "sahm": 0.4
+        },
+        {
+          "t": "Apr 26",
+          "sahm": 0.37
+        },
+        {
+          "t": "May 26",
+          "sahm": 0.3
+        },
+        {
+          "t": "Jun 26",
+          "sahm": 0.17
+        },
+        {
+          "t": "Jul 26",
+          "sahm": 0
+        },
+        {
+          "t": "Aug 26",
+          "sahm": 0
+        },
+        {
+          "t": "Sep 26",
+          "sahm": 0
+        },
+        {
+          "t": "Oct 26",
+          "sahm": 0.03
         },
         {
           "t": "Nov 26",
