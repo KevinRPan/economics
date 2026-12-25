@@ -1,8 +1,8 @@
 {
   "meta": {
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "asOfLabel": "Dec 2026",
-    "generatedAt": "2026-12-24T03:34:57.636Z",
+    "generatedAt": "2026-12-25T03:17:37.797Z",
     "source": "FRED / Shiller",
     "live": true
   },
@@ -10,10 +10,10 @@
     "curve": {
       "id": "curve",
       "slug": "curve",
-      "value": 0.57,
+      "value": 0.58,
       "prev": 0.61,
       "computed": true,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "series": [
         {
           "t": "Jan 25",
@@ -109,10 +109,10 @@
         },
         {
           "t": "Dec 26",
-          "v": 0.57
+          "v": 0.58
         }
       ],
-      "pctile": 24,
+      "pctile": 25,
       "sinceYear": 1982
     },
     "inflation": {
@@ -334,10 +334,10 @@
     "housing": {
       "id": "housing",
       "slug": "housing",
-      "value": 29.2,
+      "value": 29.3,
       "prev": 29.3,
       "computed": true,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-24",
       "series": [
         {
           "t": "Jan 25",
@@ -433,10 +433,10 @@
         },
         {
           "t": "Dec 26",
-          "v": 29.2
+          "v": 29.3
         }
       ],
-      "pctile": 67,
+      "pctile": 68,
       "sinceYear": 1984
     },
     "stress": {
@@ -550,10 +550,10 @@
     "mood": {
       "id": "mood",
       "slug": "mood",
-      "value": 85,
+      "value": 87,
       "prev": 81,
       "computed": true,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "series": [
         {
           "t": "Jan 25",
@@ -649,10 +649,10 @@
         },
         {
           "t": "Dec 26",
-          "v": 85
+          "v": 87
         }
       ],
-      "pctile": 80,
+      "pctile": 82,
       "sinceYear": 2023
     },
     "buffett": {
@@ -766,10 +766,10 @@
     "vix": {
       "id": "vix",
       "slug": "vix",
-      "value": 17.4,
+      "value": 15.7,
       "prev": 21.9,
       "computed": true,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "series": [
         {
           "t": "Jan 25",
@@ -865,19 +865,19 @@
         },
         {
           "t": "Dec 26",
-          "v": 17.4
+          "v": 15.7
         }
       ],
-      "pctile": 49,
+      "pctile": 36,
       "sinceYear": 1990
     },
     "credit": {
       "id": "credit",
       "slug": "credit",
-      "value": 3.58,
+      "value": 3.55,
       "prev": 3.6,
       "computed": true,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "series": [
         {
           "t": "Jan 25",
@@ -973,19 +973,19 @@
         },
         {
           "t": "Dec 26",
-          "v": 3.58
+          "v": 3.55
         }
       ],
-      "pctile": 91,
+      "pctile": 89,
       "sinceYear": 2023
     },
     "claims": {
       "id": "claims",
       "slug": "claims",
-      "value": 188,
+      "value": 186,
       "prev": 194,
       "computed": true,
-      "asOf": "2026-12-12",
+      "asOf": "2026-12-19",
       "series": [
         {
           "t": "Jan 25",
@@ -1081,10 +1081,10 @@
         },
         {
           "t": "Dec 26",
-          "v": 188
+          "v": 186
         }
       ],
-      "pctile": 1,
+      "pctile": 0,
       "sinceYear": 1967
     },
     "payrolls": {
@@ -2065,7 +2065,7 @@
       "value": 2.17,
       "prev": 2.15,
       "computed": true,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "series": [
         {
           "t": "Jan 25",

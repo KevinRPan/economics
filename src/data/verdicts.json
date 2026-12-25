@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:34:58.542Z",
+  "updated": "2026-12-25T03:17:38.452Z",
   "live": true,
   "cards": {
     "recession": {
@@ -13,8 +13,8 @@
     "curve": {
       "key": "flat",
       "label": "Flat",
-      "value": 0.57,
-      "asOf": "2026-12-23",
+      "value": 0.58,
+      "asOf": "2026-12-24",
       "since": "2026-12-18",
       "history": [
         {
@@ -88,8 +88,8 @@
     "housing": {
       "key": "stretched",
       "label": "Stretched",
-      "value": 29.2,
-      "asOf": "2026-12-17",
+      "value": 29.3,
+      "asOf": "2026-12-24",
       "since": "2026-12-17",
       "history": [
         {
@@ -138,8 +138,8 @@
     "mood": {
       "key": "mania",
       "label": "Mania",
-      "value": 85,
-      "asOf": "2026-12-22",
+      "value": 87,
+      "asOf": "2026-12-23",
       "since": "2026-07-01",
       "history": [
         {
@@ -178,11 +178,11 @@
       ]
     },
     "vix": {
-      "key": "normal",
-      "label": "Normal",
-      "value": 17.4,
-      "asOf": "2026-12-22",
-      "since": "2026-09-10",
+      "key": "calm",
+      "label": "Calm",
+      "value": 15.7,
+      "asOf": "2026-12-23",
+      "since": "2026-12-23",
       "history": [
         {
           "date": "2026-09-10",
@@ -191,14 +191,22 @@
           "to": "normal",
           "label": "Normal",
           "value": 17.8
+        },
+        {
+          "date": "2026-12-23",
+          "from": "normal",
+          "fromLabel": "Normal",
+          "to": "calm",
+          "label": "Calm",
+          "value": 15.7
         }
       ]
     },
     "credit": {
       "key": "riskon",
       "label": "Risk-on",
-      "value": 3.58,
-      "asOf": "2026-12-22",
+      "value": 3.55,
+      "asOf": "2026-12-23",
       "since": "2026-10-16",
       "history": [
         {
@@ -222,8 +230,8 @@
     "claims": {
       "key": "very_low",
       "label": "Very low",
-      "value": 188,
-      "asOf": "2026-12-12",
+      "value": 186,
+      "asOf": "2026-12-19",
       "since": "2026-10-10",
       "history": []
     },
@@ -330,7 +338,7 @@
       "key": "normal",
       "label": "Normal",
       "value": 2.17,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "since": "2026-10-19",
       "history": []
     },
