@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T04:48:39.143Z",
+  "updated": "2026-12-30T03:37:31.387Z",
   "live": true,
   "cards": {
     "recession": {
@@ -13,8 +13,8 @@
     "curve": {
       "key": "flat",
       "label": "Flat",
-      "value": 0.54,
-      "asOf": "2026-12-28",
+      "value": 0.6,
+      "asOf": "2026-12-29",
       "since": "2026-12-18",
       "history": [
         {
@@ -138,8 +138,8 @@
     "mood": {
       "key": "mania",
       "label": "Mania",
-      "value": 88,
-      "asOf": "2026-12-24",
+      "value": 87,
+      "asOf": "2026-12-28",
       "since": "2026-07-01",
       "history": [
         {
@@ -180,8 +180,8 @@
     "vix": {
       "key": "calm",
       "label": "Calm",
-      "value": 14.8,
-      "asOf": "2026-12-24",
+      "value": 15.4,
+      "asOf": "2026-12-28",
       "since": "2026-12-23",
       "history": [
         {
@@ -205,8 +205,8 @@
     "credit": {
       "key": "riskon",
       "label": "Risk-on",
-      "value": 3.53,
-      "asOf": "2026-12-24",
+      "value": 3.52,
+      "asOf": "2026-12-28",
       "since": "2026-10-16",
       "history": [
         {
@@ -337,16 +337,16 @@
     "breakeven": {
       "key": "normal",
       "label": "Normal",
-      "value": 2.17,
-      "asOf": "2026-12-28",
+      "value": 2.18,
+      "asOf": "2026-12-29",
       "since": "2026-10-19",
       "history": []
     },
     "gas": {
       "key": "elevated",
       "label": "Elevated",
-      "value": 3.39,
-      "asOf": "2026-12-21",
+      "value": 3.37,
+      "asOf": "2026-12-28",
       "since": "2026-12-14",
       "history": [
         {

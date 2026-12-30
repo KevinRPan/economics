@@ -1,8 +1,8 @@
 {
   "meta": {
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "asOfLabel": "Dec 2026",
-    "generatedAt": "2026-12-29T04:48:38.119Z",
+    "generatedAt": "2026-12-30T03:37:30.681Z",
     "source": "FRED / Shiller",
     "live": true
   },
@@ -10,10 +10,10 @@
     "curve": {
       "id": "curve",
       "slug": "curve",
-      "value": 0.54,
+      "value": 0.6,
       "prev": 0.61,
       "computed": true,
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "series": [
         {
           "t": "Jan 25",
@@ -109,10 +109,10 @@
         },
         {
           "t": "Dec 26",
-          "v": 0.54
+          "v": 0.6
         }
       ],
-      "pctile": 24,
+      "pctile": 26,
       "sinceYear": 1982
     },
     "inflation": {
@@ -550,10 +550,10 @@
     "mood": {
       "id": "mood",
       "slug": "mood",
-      "value": 88,
+      "value": 87,
       "prev": 81,
       "computed": true,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "series": [
         {
           "t": "Jan 25",
@@ -649,10 +649,10 @@
         },
         {
           "t": "Dec 26",
-          "v": 88
+          "v": 87
         }
       ],
-      "pctile": 85,
+      "pctile": 82,
       "sinceYear": 2023
     },
     "buffett": {
@@ -766,10 +766,10 @@
     "vix": {
       "id": "vix",
       "slug": "vix",
-      "value": 14.8,
+      "value": 15.4,
       "prev": 21.9,
       "computed": true,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "series": [
         {
           "t": "Jan 25",
@@ -865,19 +865,19 @@
         },
         {
           "t": "Dec 26",
-          "v": 14.8
+          "v": 15.4
         }
       ],
-      "pctile": 30,
+      "pctile": 34,
       "sinceYear": 1990
     },
     "credit": {
       "id": "credit",
       "slug": "credit",
-      "value": 3.53,
+      "value": 3.52,
       "prev": 3.6,
       "computed": true,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "series": [
         {
           "t": "Jan 25",
@@ -973,7 +973,7 @@
         },
         {
           "t": "Dec 26",
-          "v": 3.53
+          "v": 3.52
         }
       ],
       "pctile": 88,
@@ -2062,10 +2062,10 @@
     "breakeven": {
       "id": "breakeven",
       "slug": "breakeven",
-      "value": 2.17,
+      "value": 2.18,
       "prev": 2.15,
       "computed": true,
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "series": [
         {
           "t": "Jan 25",
@@ -2161,19 +2161,19 @@
         },
         {
           "t": "Dec 26",
-          "v": 2.17
+          "v": 2.18
         }
       ],
-      "pctile": 45,
+      "pctile": 46,
       "sinceYear": 2003
     },
     "gas": {
       "id": "gas",
       "slug": "gas",
-      "value": 3.39,
+      "value": 3.37,
       "prev": 3.82,
       "computed": true,
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-28",
       "series": [
         {
           "t": "Jan 25",
@@ -2269,10 +2269,10 @@
         },
         {
           "t": "Dec 26",
-          "v": 3.39
+          "v": 3.37
         }
       ],
-      "pctile": 83,
+      "pctile": 82,
       "sinceYear": 1990
     },
     "oil": {
