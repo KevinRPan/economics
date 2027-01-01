@@ -1,255 +1,8 @@
 {
-  "updated": "2026-12-21T02:35:04.018Z",
+  "updated": "2027-01-01T03:55:03.626Z",
   "source": "bls+computed",
   "count": 174,
   "releases": [
-    {
-      "id": "gas-2026-08-24",
-      "indicator": "gas",
-      "relatedIndicators": [
-        "oil"
-      ],
-      "name": "EIA Weekly Retail Gasoline",
-      "date": "2026-08-24",
-      "time": "16:30 ET",
-      "period": "Week of 2026-08-24",
-      "agency": "Energy Information Administration",
-      "description": "National average price for regular retail gasoline."
-    },
-    {
-      "id": "nfci-2026-08-27",
-      "indicator": "nfci",
-      "relatedIndicators": [
-        "credit"
-      ],
-      "name": "Chicago Fed Financial Conditions Index",
-      "date": "2026-08-27",
-      "time": "08:30 ET",
-      "period": "Week of 2026-08-27",
-      "agency": "Federal Reserve Bank of Chicago",
-      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
-    },
-    {
-      "id": "claims-2026-08-27",
-      "indicator": "claims",
-      "relatedIndicators": [],
-      "name": "Initial Jobless Claims",
-      "date": "2026-08-27",
-      "time": "08:30 ET",
-      "period": "Week of 2026-08-27",
-      "agency": "Department of Labor",
-      "description": "Weekly count of first-time filings for state unemployment benefits."
-    },
-    {
-      "id": "gas-2026-08-31",
-      "indicator": "gas",
-      "relatedIndicators": [
-        "oil"
-      ],
-      "name": "EIA Weekly Retail Gasoline",
-      "date": "2026-08-31",
-      "time": "16:30 ET",
-      "period": "Week of 2026-08-31",
-      "agency": "Energy Information Administration",
-      "description": "National average price for regular retail gasoline."
-    },
-    {
-      "id": "jolts-2026-09-01",
-      "indicator": "openings",
-      "relatedIndicators": [
-        "quits"
-      ],
-      "name": "JOLTS (Job Openings & Quits)",
-      "date": "2026-09-01",
-      "time": "10:00 ET",
-      "period": "Jul 2026",
-      "agency": "Bureau of Labor Statistics",
-      "description": "Total job openings, hiring rate, and voluntary quits rate."
-    },
-    {
-      "id": "nfci-2026-09-03",
-      "indicator": "nfci",
-      "relatedIndicators": [
-        "credit"
-      ],
-      "name": "Chicago Fed Financial Conditions Index",
-      "date": "2026-09-03",
-      "time": "08:30 ET",
-      "period": "Week of 2026-09-03",
-      "agency": "Federal Reserve Bank of Chicago",
-      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
-    },
-    {
-      "id": "claims-2026-09-03",
-      "indicator": "claims",
-      "relatedIndicators": [],
-      "name": "Initial Jobless Claims",
-      "date": "2026-09-03",
-      "time": "08:30 ET",
-      "period": "Week of 2026-09-03",
-      "agency": "Department of Labor",
-      "description": "Weekly count of first-time filings for state unemployment benefits."
-    },
-    {
-      "id": "jobs-2026-09-04",
-      "indicator": "payrolls",
-      "relatedIndicators": [
-        "recession",
-        "wages"
-      ],
-      "name": "Employment Situation (Payrolls & Wages)",
-      "date": "2026-09-04",
-      "time": "08:30 ET",
-      "period": "Aug 2026",
-      "agency": "Bureau of Labor Statistics",
-      "description": "Nonfarm payroll change, unemployment rate, and average hourly earnings."
-    },
-    {
-      "id": "gas-2026-09-07",
-      "indicator": "gas",
-      "relatedIndicators": [
-        "oil"
-      ],
-      "name": "EIA Weekly Retail Gasoline",
-      "date": "2026-09-07",
-      "time": "16:30 ET",
-      "period": "Week of 2026-09-07",
-      "agency": "Energy Information Administration",
-      "description": "National average price for regular retail gasoline."
-    },
-    {
-      "id": "nfci-2026-09-10",
-      "indicator": "nfci",
-      "relatedIndicators": [
-        "credit"
-      ],
-      "name": "Chicago Fed Financial Conditions Index",
-      "date": "2026-09-10",
-      "time": "08:30 ET",
-      "period": "Week of 2026-09-10",
-      "agency": "Federal Reserve Bank of Chicago",
-      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
-    },
-    {
-      "id": "claims-2026-09-10",
-      "indicator": "claims",
-      "relatedIndicators": [],
-      "name": "Initial Jobless Claims",
-      "date": "2026-09-10",
-      "time": "08:30 ET",
-      "period": "Week of 2026-09-10",
-      "agency": "Department of Labor",
-      "description": "Weekly count of first-time filings for state unemployment benefits."
-    },
-    {
-      "id": "cpi-2026-09-11",
-      "indicator": "inflation",
-      "relatedIndicators": [
-        "breakeven"
-      ],
-      "name": "Consumer Price Index (CPI)",
-      "date": "2026-09-11",
-      "time": "08:30 ET",
-      "period": "Aug 2026",
-      "agency": "Bureau of Labor Statistics",
-      "description": "Consumer prices for all urban consumers, headline and core."
-    },
-    {
-      "id": "umich-prelim-2026-09-11",
-      "indicator": "sentiment",
-      "relatedIndicators": [],
-      "name": "UMich Consumer Sentiment (Prelim)",
-      "date": "2026-09-11",
-      "time": "10:00 ET",
-      "period": "Sep 2026 Prelim",
-      "agency": "University of Michigan",
-      "description": "Early read on household consumer optimism and inflation expectations."
-    },
-    {
-      "id": "gas-2026-09-14",
-      "indicator": "gas",
-      "relatedIndicators": [
-        "oil"
-      ],
-      "name": "EIA Weekly Retail Gasoline",
-      "date": "2026-09-14",
-      "time": "16:30 ET",
-      "period": "Week of 2026-09-14",
-      "agency": "Energy Information Administration",
-      "description": "National average price for regular retail gasoline."
-    },
-    {
-      "id": "retail-2026-09-15",
-      "indicator": "retail",
-      "relatedIndicators": [],
-      "name": "Advance Monthly Retail Sales",
-      "date": "2026-09-15",
-      "time": "08:30 ET",
-      "period": "Aug 2026",
-      "agency": "U.S. Census Bureau",
-      "description": "Consumer spending at retail and food services across the US."
-    },
-    {
-      "id": "fomc-2026-09-16",
-      "indicator": "fedfunds",
-      "relatedIndicators": [
-        "curve"
-      ],
-      "name": "FOMC Rate Decision & Policy Statement",
-      "date": "2026-09-16",
-      "time": "14:00 ET",
-      "period": "Sep 2026",
-      "agency": "Federal Reserve",
-      "description": "Federal Open Market Committee target range for federal funds rate."
-    },
-    {
-      "id": "indpro-2026-09-16",
-      "indicator": "indpro",
-      "relatedIndicators": [],
-      "name": "Industrial Production & Capacity",
-      "date": "2026-09-16",
-      "time": "09:15 ET",
-      "period": "Aug 2026",
-      "agency": "Federal Reserve",
-      "description": "Output of factories, mines, and utilities in the United States."
-    },
-    {
-      "id": "nfci-2026-09-17",
-      "indicator": "nfci",
-      "relatedIndicators": [
-        "credit"
-      ],
-      "name": "Chicago Fed Financial Conditions Index",
-      "date": "2026-09-17",
-      "time": "08:30 ET",
-      "period": "Week of 2026-09-17",
-      "agency": "Federal Reserve Bank of Chicago",
-      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
-    },
-    {
-      "id": "claims-2026-09-17",
-      "indicator": "claims",
-      "relatedIndicators": [],
-      "name": "Initial Jobless Claims",
-      "date": "2026-09-17",
-      "time": "08:30 ET",
-      "period": "Week of 2026-09-17",
-      "agency": "Department of Labor",
-      "description": "Weekly count of first-time filings for state unemployment benefits."
-    },
-    {
-      "id": "permits-2026-09-18",
-      "indicator": "permits",
-      "relatedIndicators": [
-        "housing"
-      ],
-      "name": "New Residential Construction & Permits",
-      "date": "2026-09-18",
-      "time": "08:30 ET",
-      "period": "Aug 2026",
-      "agency": "U.S. Census Bureau",
-      "description": "Authorized building permits and housing starts for new private housing."
-    },
     {
       "id": "gas-2026-09-21",
       "indicator": "gas",
@@ -277,17 +30,6 @@
       "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
     },
     {
-      "id": "gdp-2026-09-24",
-      "indicator": "gdp",
-      "relatedIndicators": [],
-      "name": "Gross Domestic Product (GDP)",
-      "date": "2026-09-24",
-      "time": "08:30 ET",
-      "period": "Q3 Third",
-      "agency": "Bureau of Economic Analysis",
-      "description": "Real output of goods and services produced by labor and property in the US."
-    },
-    {
       "id": "claims-2026-09-24",
       "indicator": "claims",
       "relatedIndicators": [],
@@ -297,30 +39,6 @@
       "period": "Week of 2026-09-24",
       "agency": "Department of Labor",
       "description": "Weekly count of first-time filings for state unemployment benefits."
-    },
-    {
-      "id": "pce-2026-09-25",
-      "indicator": "corepce",
-      "relatedIndicators": [
-        "savings"
-      ],
-      "name": "PCE Price Index & Personal Saving Rate",
-      "date": "2026-09-25",
-      "time": "08:30 ET",
-      "period": "Aug 2026",
-      "agency": "Bureau of Economic Analysis",
-      "description": "Fed's preferred inflation gauge and household personal saving rate."
-    },
-    {
-      "id": "umich-final-2026-09-25",
-      "indicator": "sentiment",
-      "relatedIndicators": [],
-      "name": "UMich Consumer Sentiment (Final)",
-      "date": "2026-09-25",
-      "time": "10:00 ET",
-      "period": "Sep 2026 Final",
-      "agency": "University of Michigan",
-      "description": "Final monthly reading of consumer confidence and inflation views."
     },
     {
       "id": "gas-2026-09-28",
@@ -2100,6 +1818,20 @@
       "description": "Weekly count of first-time filings for state unemployment benefits."
     },
     {
+      "id": "jobs-2027-04-02",
+      "indicator": "payrolls",
+      "relatedIndicators": [
+        "recession",
+        "wages"
+      ],
+      "name": "Employment Situation (Payrolls & Wages)",
+      "date": "2027-04-02",
+      "time": "08:30 ET",
+      "period": "Mar 2027",
+      "agency": "Bureau of Labor Statistics",
+      "description": "Nonfarm payroll change, unemployment rate, and average hourly earnings."
+    },
+    {
       "id": "gas-2027-04-05",
       "indicator": "gas",
       "relatedIndicators": [
@@ -2111,6 +1843,19 @@
       "period": "Week of 2027-04-05",
       "agency": "Energy Information Administration",
       "description": "National average price for regular retail gasoline."
+    },
+    {
+      "id": "jolts-2027-04-06",
+      "indicator": "openings",
+      "relatedIndicators": [
+        "quits"
+      ],
+      "name": "JOLTS (Job Openings & Quits)",
+      "date": "2027-04-06",
+      "time": "10:00 ET",
+      "period": "Feb 2027",
+      "agency": "Bureau of Labor Statistics",
+      "description": "Total job openings, hiring rate, and voluntary quits rate."
     },
     {
       "id": "nfci-2027-04-08",
@@ -2133,6 +1878,261 @@
       "date": "2027-04-08",
       "time": "08:30 ET",
       "period": "Week of 2027-04-08",
+      "agency": "Department of Labor",
+      "description": "Weekly count of first-time filings for state unemployment benefits."
+    },
+    {
+      "id": "umich-prelim-2027-04-09",
+      "indicator": "sentiment",
+      "relatedIndicators": [],
+      "name": "UMich Consumer Sentiment (Prelim)",
+      "date": "2027-04-09",
+      "time": "10:00 ET",
+      "period": "Apr 2027 Prelim",
+      "agency": "University of Michigan",
+      "description": "Early read on household consumer optimism and inflation expectations."
+    },
+    {
+      "id": "cpi-2027-04-12",
+      "indicator": "inflation",
+      "relatedIndicators": [
+        "breakeven"
+      ],
+      "name": "Consumer Price Index (CPI)",
+      "date": "2027-04-12",
+      "time": "08:30 ET",
+      "period": "Mar 2027",
+      "agency": "Bureau of Labor Statistics",
+      "description": "Consumer prices for all urban consumers, headline and core."
+    },
+    {
+      "id": "gas-2027-04-12",
+      "indicator": "gas",
+      "relatedIndicators": [
+        "oil"
+      ],
+      "name": "EIA Weekly Retail Gasoline",
+      "date": "2027-04-12",
+      "time": "16:30 ET",
+      "period": "Week of 2027-04-12",
+      "agency": "Energy Information Administration",
+      "description": "National average price for regular retail gasoline."
+    },
+    {
+      "id": "retail-2027-04-15",
+      "indicator": "retail",
+      "relatedIndicators": [],
+      "name": "Advance Monthly Retail Sales",
+      "date": "2027-04-15",
+      "time": "08:30 ET",
+      "period": "Mar 2027",
+      "agency": "U.S. Census Bureau",
+      "description": "Consumer spending at retail and food services across the US."
+    },
+    {
+      "id": "nfci-2027-04-15",
+      "indicator": "nfci",
+      "relatedIndicators": [
+        "credit"
+      ],
+      "name": "Chicago Fed Financial Conditions Index",
+      "date": "2027-04-15",
+      "time": "08:30 ET",
+      "period": "Week of 2027-04-15",
+      "agency": "Federal Reserve Bank of Chicago",
+      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
+    },
+    {
+      "id": "claims-2027-04-15",
+      "indicator": "claims",
+      "relatedIndicators": [],
+      "name": "Initial Jobless Claims",
+      "date": "2027-04-15",
+      "time": "08:30 ET",
+      "period": "Week of 2027-04-15",
+      "agency": "Department of Labor",
+      "description": "Weekly count of first-time filings for state unemployment benefits."
+    },
+    {
+      "id": "indpro-2027-04-16",
+      "indicator": "indpro",
+      "relatedIndicators": [],
+      "name": "Industrial Production & Capacity",
+      "date": "2027-04-16",
+      "time": "09:15 ET",
+      "period": "Mar 2027",
+      "agency": "Federal Reserve",
+      "description": "Output of factories, mines, and utilities in the United States."
+    },
+    {
+      "id": "gas-2027-04-19",
+      "indicator": "gas",
+      "relatedIndicators": [
+        "oil"
+      ],
+      "name": "EIA Weekly Retail Gasoline",
+      "date": "2027-04-19",
+      "time": "16:30 ET",
+      "period": "Week of 2027-04-19",
+      "agency": "Energy Information Administration",
+      "description": "National average price for regular retail gasoline."
+    },
+    {
+      "id": "permits-2027-04-19",
+      "indicator": "permits",
+      "relatedIndicators": [
+        "housing"
+      ],
+      "name": "New Residential Construction & Permits",
+      "date": "2027-04-19",
+      "time": "08:30 ET",
+      "period": "Mar 2027",
+      "agency": "U.S. Census Bureau",
+      "description": "Authorized building permits and housing starts for new private housing."
+    },
+    {
+      "id": "nfci-2027-04-22",
+      "indicator": "nfci",
+      "relatedIndicators": [
+        "credit"
+      ],
+      "name": "Chicago Fed Financial Conditions Index",
+      "date": "2027-04-22",
+      "time": "08:30 ET",
+      "period": "Week of 2027-04-22",
+      "agency": "Federal Reserve Bank of Chicago",
+      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
+    },
+    {
+      "id": "claims-2027-04-22",
+      "indicator": "claims",
+      "relatedIndicators": [],
+      "name": "Initial Jobless Claims",
+      "date": "2027-04-22",
+      "time": "08:30 ET",
+      "period": "Week of 2027-04-22",
+      "agency": "Department of Labor",
+      "description": "Weekly count of first-time filings for state unemployment benefits."
+    },
+    {
+      "id": "umich-final-2027-04-23",
+      "indicator": "sentiment",
+      "relatedIndicators": [],
+      "name": "UMich Consumer Sentiment (Final)",
+      "date": "2027-04-23",
+      "time": "10:00 ET",
+      "period": "Apr 2027 Final",
+      "agency": "University of Michigan",
+      "description": "Final monthly reading of consumer confidence and inflation views."
+    },
+    {
+      "id": "gas-2027-04-26",
+      "indicator": "gas",
+      "relatedIndicators": [
+        "oil"
+      ],
+      "name": "EIA Weekly Retail Gasoline",
+      "date": "2027-04-26",
+      "time": "16:30 ET",
+      "period": "Week of 2027-04-26",
+      "agency": "Energy Information Administration",
+      "description": "National average price for regular retail gasoline."
+    },
+    {
+      "id": "nfci-2027-04-29",
+      "indicator": "nfci",
+      "relatedIndicators": [
+        "credit"
+      ],
+      "name": "Chicago Fed Financial Conditions Index",
+      "date": "2027-04-29",
+      "time": "08:30 ET",
+      "period": "Week of 2027-04-29",
+      "agency": "Federal Reserve Bank of Chicago",
+      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
+    },
+    {
+      "id": "gdp-2027-04-29",
+      "indicator": "gdp",
+      "relatedIndicators": [],
+      "name": "Gross Domestic Product (GDP)",
+      "date": "2027-04-29",
+      "time": "08:30 ET",
+      "period": "Q1 Advance",
+      "agency": "Bureau of Economic Analysis",
+      "description": "Real output of goods and services produced by labor and property in the US."
+    },
+    {
+      "id": "claims-2027-04-29",
+      "indicator": "claims",
+      "relatedIndicators": [],
+      "name": "Initial Jobless Claims",
+      "date": "2027-04-29",
+      "time": "08:30 ET",
+      "period": "Week of 2027-04-29",
+      "agency": "Department of Labor",
+      "description": "Weekly count of first-time filings for state unemployment benefits."
+    },
+    {
+      "id": "pce-2027-04-30",
+      "indicator": "corepce",
+      "relatedIndicators": [
+        "savings"
+      ],
+      "name": "PCE Price Index & Personal Saving Rate",
+      "date": "2027-04-30",
+      "time": "08:30 ET",
+      "period": "Mar 2027",
+      "agency": "Bureau of Economic Analysis",
+      "description": "Fed's preferred inflation gauge and household personal saving rate."
+    },
+    {
+      "id": "gas-2027-05-03",
+      "indicator": "gas",
+      "relatedIndicators": [
+        "oil"
+      ],
+      "name": "EIA Weekly Retail Gasoline",
+      "date": "2027-05-03",
+      "time": "16:30 ET",
+      "period": "Week of 2027-05-03",
+      "agency": "Energy Information Administration",
+      "description": "National average price for regular retail gasoline."
+    },
+    {
+      "id": "fomc-2027-05-05",
+      "indicator": "fedfunds",
+      "relatedIndicators": [
+        "curve"
+      ],
+      "name": "FOMC Rate Decision & Policy Statement",
+      "date": "2027-05-05",
+      "time": "14:00 ET",
+      "period": "May 2027",
+      "agency": "Federal Reserve",
+      "description": "Federal Open Market Committee target range for federal funds rate."
+    },
+    {
+      "id": "nfci-2027-05-06",
+      "indicator": "nfci",
+      "relatedIndicators": [
+        "credit"
+      ],
+      "name": "Chicago Fed Financial Conditions Index",
+      "date": "2027-05-06",
+      "time": "08:30 ET",
+      "period": "Week of 2027-05-06",
+      "agency": "Federal Reserve Bank of Chicago",
+      "description": "Comprehensive weekly measure of US financial conditions in debt and equity."
+    },
+    {
+      "id": "claims-2027-05-06",
+      "indicator": "claims",
+      "relatedIndicators": [],
+      "name": "Initial Jobless Claims",
+      "date": "2027-05-06",
+      "time": "08:30 ET",
+      "period": "Week of 2027-05-06",
       "agency": "Department of Labor",
       "description": "Weekly count of first-time filings for state unemployment benefits."
     }
